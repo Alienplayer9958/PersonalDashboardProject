@@ -1,0 +1,48 @@
+﻿@model PersonalDashboard.Models.Shortcut
+
+@{
+    ViewData["Title"] = "Edit Shortcut";
+}
+
+<div class="container mt-4">
+    <h1>Edit Shortcut</h1>
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="ShortcutID" />
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Shortcut Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="URL" class="form-label">Website URL</label>
+            <input asp-for="URL" class="form-control" />
+            <span asp-validation-for="URL" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Icon" class="form-label">Icon</label>
+            <input asp-for="Icon" class="form-control" />
+            <span asp-validation-for="Icon" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DisplayOrder" class="form-label">Display Order</label>
+            <input asp-for="DisplayOrder" class="form-control" type="number" />
+            <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,51 @@
+﻿@model PersonalDashboard.Models.CalendarEvent
+
+@{
+    ViewData["Title"] = "Calendar Event Details";
+}
+
+<div class="container mt-4">
+    <h1>Calendar Event Details</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <h4>@Model.Title</h4>
+
+            <hr />
+
+            <p>
+                <strong>Description:</strong>
+                @(string.IsNullOrWhiteSpace(Model.Description)
+                                ? "No description provided"
+                                : Model.Description)
+            </p>
+
+            <p>
+                <strong>Start:</strong>
+                @Model.StartDateTime.ToString("MM/dd/yyyy h:mm tt")
+            </p>
+
+            <p>
+                <strong>End:</strong>
+                @Model.EndDateTime.ToString("MM/dd/yyyy h:mm tt")
+            </p>
+
+            <p>
+                <strong>Associated Task:</strong>
+                @(Model.Task?.Title ?? "No associated task")
+            </p>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.EventID"
+               class="btn btn-primary">
+                Edit Event
+            </a>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back to Calendar Events
+            </a>
+
+        </div>
+    </div>
+</div>

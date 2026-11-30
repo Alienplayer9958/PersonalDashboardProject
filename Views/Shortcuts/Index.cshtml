@@ -1,0 +1,59 @@
+﻿@model IEnumerable<PersonalDashboard.Models.Shortcut>
+
+@{
+    ViewData["Title"] = "Shortcuts";
+}
+
+<div class="container mt-4">
+    <h1>Shortcuts</h1>
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">
+            Add Shortcut
+        </a>
+    </p>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>URL</th>
+                <th>Icon</th>
+                <th>Display Order</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var shortcut in Model)
+            {
+                <tr>
+                    <td>@shortcut.Name</td>
+                    <td>
+                        <a href="@shortcut.URL"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            @shortcut.URL
+                        </a>
+                    </td>
+                    <td>@shortcut.Icon</td>
+                    <td>@shortcut.DisplayOrder</td>
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@shortcut.ShortcutID">
+                            Details
+                        </a> |
+                        <a asp-action="Edit"
+                           asp-route-id="@shortcut.ShortcutID">
+                            Edit
+                        </a> |
+                        <a asp-action="Delete"
+                           asp-route-id="@shortcut.ShortcutID">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

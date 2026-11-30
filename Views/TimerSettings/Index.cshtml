@@ -1,0 +1,51 @@
+﻿@model IEnumerable<PersonalDashboard.Models.TimerSetting>
+
+@{
+    ViewData["Title"] = "Timer Settings";
+}
+
+<div class="container mt-4">
+    <h1>Timer Settings</h1>
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">
+            Add Timer Setting
+        </a>
+    </p>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Work Duration</th>
+                <th>Short Break</th>
+                <th>Long Break</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var timer in Model)
+            {
+                <tr>
+                    <td>@timer.WorkDurationMinutes minutes</td>
+                    <td>@timer.ShortBreakMinutes minutes</td>
+                    <td>@timer.LongBreakMinutes minutes</td>
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@timer.TimerSettingID">
+                            Details
+                        </a> |
+                        <a asp-action="Edit"
+                           asp-route-id="@timer.TimerSettingID">
+                            Edit
+                        </a> |
+                        <a asp-action="Delete"
+                           asp-route-id="@timer.TimerSettingID">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

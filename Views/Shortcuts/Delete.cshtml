@@ -1,0 +1,48 @@
+﻿@model PersonalDashboard.Models.Shortcut
+
+@{
+    ViewData["Title"] = "Delete Shortcut";
+}
+
+<div class="container mt-4">
+    <h1>Delete Shortcut</h1>
+
+    <div class="alert alert-warning mt-3">
+        Are you sure you want to delete this shortcut?
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <h4>@Model.Name</h4>
+
+            <p>
+                <strong>Website URL:</strong>
+                @Model.URL
+            </p>
+
+            <p>
+                <strong>Icon:</strong>
+                @(string.IsNullOrWhiteSpace(Model.Icon) ? "No icon assigned" : Model.Icon)
+            </p>
+
+            <p>
+                <strong>Display Order:</strong>
+                @Model.DisplayOrder
+            </p>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.ShortcutID" />
+
+                <button type="submit" class="btn btn-danger">
+                    Confirm Delete
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+
+        </div>
+    </div>
+</div>

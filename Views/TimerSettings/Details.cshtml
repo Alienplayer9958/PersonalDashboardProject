@@ -1,0 +1,44 @@
+﻿@model PersonalDashboard.Models.TimerSetting
+
+@{
+    ViewData["Title"] = "Timer Setting Details";
+}
+
+<div class="container mt-4">
+    <h1>Timer Setting Details</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <h4>Timer Configuration #@Model.TimerSettingID</h4>
+
+            <hr />
+
+            <p>
+                <strong>Work Duration:</strong>
+                @Model.WorkDurationMinutes minutes
+            </p>
+
+            <p>
+                <strong>Short Break:</strong>
+                @Model.ShortBreakMinutes minutes
+            </p>
+
+            <p>
+                <strong>Long Break:</strong>
+                @Model.LongBreakMinutes minutes
+            </p>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.TimerSettingID"
+               class="btn btn-primary">
+                Edit Timer Setting
+            </a>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back to Timer Settings
+            </a>
+
+        </div>
+    </div>
+</div>

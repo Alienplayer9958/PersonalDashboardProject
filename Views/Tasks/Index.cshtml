@@ -1,0 +1,75 @@
+﻿@model IEnumerable<PersonalDashboard.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "My Tasks";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>My Tasks</h1>
+
+        <a asp-action="Create" class="btn btn-primary">
+            + Add Task
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p>No tasks have been added yet.</p>
+    }
+    else
+    {
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Description</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var task in Model)
+                {
+                    <tr>
+                        <td>@task.Title</td>
+                        <td>@task.Description</td>
+                        <td>
+                            @(task.DueDate?.ToString("MM/dd/yyyy") ?? "No due date")
+                        </td>
+                        <td>
+                            @(task.IsCompleted ? "Completed" : "Incomplete")
+                        </td>
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@task.TaskID"
+                               class="btn btn-sm btn-info">
+                                Details
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@task.TaskID"
+                               class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@task.TaskID"
+                               class="btn btn-sm btn-danger">
+                                Delete
+                            </a>
+
+                            <a asp-controller="TaskShortcuts"
+                               asp-action="Manage"
+                               asp-route-id="@task.TaskID">
+                                Manage Shortcuts
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

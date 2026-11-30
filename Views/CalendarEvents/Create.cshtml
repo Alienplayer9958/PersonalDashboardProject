@@ -1,0 +1,53 @@
+﻿@model PersonalDashboard.Models.CalendarEvent
+
+@{
+    ViewData["Title"] = "Add Calendar Event";
+}
+
+<div class="container mt-4">
+    <h1>Add Calendar Event</h1>
+
+    <form asp-action="Create" method="post">
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Event Title</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StartDateTime" class="form-label">Start Date and Time</label>
+            <input asp-for="StartDateTime" type="datetime-local" class="form-control" />
+            <span asp-validation-for="StartDateTime" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="EndDateTime" class="form-label">End Date and Time</label>
+            <input asp-for="EndDateTime" type="datetime-local" class="form-control" />
+            <span asp-validation-for="EndDateTime" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="TaskID" class="form-label">Associated Task (Optional)</label>
+            <select asp-for="TaskID" asp-items="ViewBag.TaskID" class="form-select">
+                <option value="">No associated task</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Event</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

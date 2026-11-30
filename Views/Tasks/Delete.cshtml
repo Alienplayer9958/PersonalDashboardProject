@@ -1,0 +1,43 @@
+﻿@model PersonalDashboard.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Delete Task";
+}
+
+<div class="container mt-4">
+    <h1>Delete Task</h1>
+
+    <div class="alert alert-warning mt-3">
+        Are you sure you want to delete this task?
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>@Model.Title</h4>
+
+            <p>@Model.Description</p>
+
+            <p>
+                <strong>Due Date:</strong>
+                @(Model.DueDate?.ToString("MM/dd/yyyy") ?? "No due date")
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                @(Model.IsCompleted ? "Completed" : "Incomplete")
+            </p>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="TaskID" />
+
+                <button type="submit" class="btn btn-danger">
+                    Confirm Delete
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

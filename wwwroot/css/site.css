@@ -1,0 +1,181 @@
+
+/* ================================
+   GLOBAL PAGE STYLING
+================================ */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    background-color: #3d3d3d;
+    color: #eeeeee;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.landing-main {
+    width: 100%;
+    min-height: 100vh;
+    padding: 8px;
+    box-sizing: border-box;
+    display: flex;
+}
+
+/* ================================
+   MAIN LANDING PAGE
+================================ */
+
+.home-container {
+    width: 100%;
+    flex: 1;
+    min-height: calc(100vh - 16px);
+    box-sizing: border-box;
+    background-color: #3d3d3d;
+    border: 6px solid #555555;
+    border-radius: 10px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ================================
+   SECTIONS
+================================ */
+
+.welcome-section,
+.github-section {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #3d3d3d;
+    border: 3px solid #555555;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-heading {
+    background-color: #252525;
+    color: #eeeeee;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 65px;
+    font-weight: normal;
+    padding: 15px 40px;
+    border-radius: 10px;
+    margin: 0 0 15px 0;
+}
+
+/* ================================
+   DASHBOARD BUTTONS
+================================ */
+
+.dashboard-links,
+.github-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+.home-button {
+    padding: 20px;
+    background-color: #252525;
+    color: #eeeeee;
+    text-decoration: none;
+    border-radius: 7px;
+    transition: background-color 0.2s ease;
+    text-align: center;
+    font-size: 45px;
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .home-button:hover,
+    .github-button:hover {
+        background-color: #505050;
+        color: #ffffff;
+    }
+
+/* ================================
+   GITHUB SECTION
+================================ */
+
+.github-section .section-heading {
+    margin-bottom: 12px;
+}
+
+.github-button {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 40px;
+    background-color: #252525;
+    color: #eeeeee;
+    text-decoration: none;
+    border-radius: 7px;
+    transition: background-color 0.2s ease;
+}
+
+    .github-button p {
+        margin: 0;
+        font-size: 40px;
+    }
+
+    .github-button i {
+        font-size: 110px;
+        line-height: 1;
+    }
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 600px) {
+
+    .landing-main {
+        min-height: 100vh;
+    }
+
+    .home-container {
+        min-height: calc(100vh - 16px);
+    }
+
+    .dashboard-links,
+    .github-links {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .section-heading {
+        font-size: 30px;
+    }
+
+    .home-button {
+        min-height: 100px;
+        font-size: 28px;
+    }
+
+    .github-button {
+        min-height: 130px;
+        font-size: 26px;
+    }
+
+        .github-button p {
+            font-size: 26px;
+        }
+
+        .github-button i {
+            font-size: 65px;
+        }
+}

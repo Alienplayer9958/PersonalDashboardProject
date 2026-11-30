@@ -1,0 +1,60 @@
+﻿@model IEnumerable<PersonalDashboard.Models.CalendarEvent>
+
+@{
+    ViewData["Title"] = "Calendar Events";
+}
+
+<div class="container mt-4">
+    <h1>Calendar Events</h1>
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">
+            Add Calendar Event
+        </a>
+    </p>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Associated Task</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var calendarEvent in Model)
+            {
+                <tr>
+                    <td>@calendarEvent.Title</td>
+                    <td>@calendarEvent.StartDateTime.ToString("MM/dd/yyyy h:mm tt")</td>
+                    <td>@calendarEvent.EndDateTime.ToString("MM/dd/yyyy h:mm tt")</td>
+                    <td>
+                        @(calendarEvent.Task?.Title ?? "No associated task")
+                    </td>
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@calendarEvent.EventID">
+                            Details
+                        </a> |
+                        <a asp-action="Edit"
+                           asp-route-id="@calendarEvent.EventID">
+                            Edit
+                        </a> |
+                        <a asp-action="Delete"
+                           asp-route-id="@calendarEvent.EventID">
+                            Delete
+                        </a> |
+                        <a asp-controller="EventShortcuts"
+                           asp-action="Manage"
+                           asp-route-id="@calendarEvent.EventID">
+                            Manage Shortcuts
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

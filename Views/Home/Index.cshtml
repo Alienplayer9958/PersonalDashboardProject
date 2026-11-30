@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Welcome";
+}
+
+<div class="home-container">
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <h1 class="section-heading">Welcome!</h1>
+
+        <div class="dashboard-links">
+
+            <a asp-controller="Dashboard" asp-action="Alainna" class="home-button">
+                Alainna's Dashboard
+            </a>
+
+            <a asp-controller="Dashboard" asp-action="Kathryn" class="home-button">
+                Kathryn's Dashboard
+            </a>
+
+        </div>
+    </section>
+
+    <!-- GitHub Section -->
+    <section class="github-section">
+        <h2 class="section-heading">Visit our GitHubs!</h2>
+
+        <div class="github-links">
+
+            <a href="https://github.com/Alienplayer9958" class="github-button" target="_blank" rel="noopener noreferrer">
+                <p>Alainna's GitHub</p>
+                <i class="bi bi-github"></i>
+
+            </a>
+
+            <a href="https://github.com/hanesk" class="github-button" target="_blank" rel="noopener noreferrer">
+                <p>Kathryn's GitHub</p>
+                <i class="bi bi-github"></i>
+
+            </a>
+
+        </div>
+    </section>
+
+</div>

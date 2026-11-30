@@ -1,0 +1,63 @@
+﻿@model PersonalDashboard.Models.TimerSetting
+
+@{
+    ViewData["Title"] = "Add Timer Setting";
+}
+
+<div class="container mt-4">
+    <h1>Add Timer Setting</h1>
+
+    <form asp-action="Create" method="post">
+
+        <div class="mb-3">
+            <label asp-for="WorkDurationMinutes" class="form-label">
+                Work Duration (Minutes)
+            </label>
+            <input asp-for="WorkDurationMinutes"
+                   class="form-control"
+                   type="number"
+                   min="1" />
+            <span asp-validation-for="WorkDurationMinutes"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ShortBreakMinutes" class="form-label">
+                Short Break (Minutes)
+            </label>
+            <input asp-for="ShortBreakMinutes"
+                   class="form-control"
+                   type="number"
+                   min="1" />
+            <span asp-validation-for="ShortBreakMinutes"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="LongBreakMinutes" class="form-label">
+                Long Break (Minutes)
+            </label>
+            <input asp-for="LongBreakMinutes"
+                   class="form-control"
+                   type="number"
+                   min="1" />
+            <span asp-validation-for="LongBreakMinutes"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Timer Setting
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

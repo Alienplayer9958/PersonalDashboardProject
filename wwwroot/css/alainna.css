@@ -1,0 +1,12 @@
+﻿/* Alainna's Dashboard Styles */
+
+.dashboard-page {
+    width: 100%;
+    min-height: calc(100vh - 32px);
+    background-color: #3d3d3d;
+    border: 6px solid #555555;
+    border-radius: 10px;
+    padding: 30px;
+    color: #eeeeee;
+    text-align: center;
+}

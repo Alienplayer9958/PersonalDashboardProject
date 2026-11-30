@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Manage Task Shortcuts";
+
+    var task = (PersonalDashboard.Models.TaskItem)ViewBag.Task;
+    var shortcuts = (List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.Shortcuts;
+}
+
+<div class="container mt-4">
+    <h1>Manage Task Shortcuts</h1>
+
+    <h5 class="mt-3">
+        Task: @task.Title
+    </h5>
+
+    <p>Select the shortcuts you want associated with this task.</p>
+
+    <form asp-action="Manage" method="post">
+
+        <input type="hidden" name="taskId" value="@task.TaskID" />
+
+        @if (shortcuts.Any())
+        {
+            @foreach (var shortcut in shortcuts)
+            {
+                <div class="form-check mb-2">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="selectedShortcutIds"
+                           value="@shortcut.Value"
+                           id="shortcut_@shortcut.Value"
+                           checked="@shortcut.Selected" />
+
+                    <label class="form-check-label"
+                           for="shortcut_@shortcut.Value">
+                        @shortcut.Text
+                    </label>
+                </div>
+            }
+        }
+        else
+        {
+            <p>No shortcuts have been created yet.</p>
+        }
+
+        <button type="submit" class="btn btn-primary mt-3">
+            Save Associations
+        </button>
+
+        <a asp-controller="Tasks"
+           asp-action="Index"
+           class="btn btn-secondary mt-3">
+            Cancel
+        </a>
+
+    </form>
+</div>

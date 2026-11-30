@@ -1,0 +1,46 @@
+﻿@model PersonalDashboard.Models.Shortcut
+
+@{
+    ViewData["Title"] = "Shortcut Details";
+}
+
+<div class="container mt-4">
+    <h1>Shortcut Details</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <h4>@Model.Name</h4>
+
+            <hr />
+
+            <p>
+                <strong>Website URL:</strong>
+                <a href="@Model.URL" target="_blank" rel="noopener noreferrer">
+                    @Model.URL
+                </a>
+            </p>
+
+            <p>
+                <strong>Icon:</strong>
+                @(string.IsNullOrWhiteSpace(Model.Icon) ? "No icon assigned" : Model.Icon)
+            </p>
+
+            <p>
+                <strong>Display Order:</strong>
+                @Model.DisplayOrder
+            </p>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.ShortcutID"
+               class="btn btn-primary">
+                Edit Shortcut
+            </a>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back to Shortcuts
+            </a>
+
+        </div>
+    </div>
+</div>
