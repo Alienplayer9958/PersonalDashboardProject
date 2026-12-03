@@ -9,6 +9,16 @@ namespace PersonalDashboard.Controllers
             return View();
         }
 
+        public IActionResult Contact()
+        {
+            return View();
+        }
+
+        public IActionResult Privacy()
+        {
+            return View();
+        }
+
         public IActionResult Alainna()
         {
             return View();
