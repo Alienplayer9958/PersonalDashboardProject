@@ -30,6 +30,9 @@ namespace PersonalDashboard.Controllers
             }
 
             var task = await _context.Tasks
+                .Include(t => t.CalendarEvents)
+                .Include(t => t.TaskShortcuts)
+                    .ThenInclude(ts => ts.Shortcut)
                 .FirstOrDefaultAsync(t => t.TaskID == id);
 
             if (task == null)

@@ -104,21 +104,26 @@ namespace PersonalDashboard.Data
                 }
             );
 
+
             // Sample timer settings
             modelBuilder.Entity<TimerSetting>().HasData(
                 new TimerSetting
                 {
                     TimerSettingID = 1,
+                    Name = "Focused Study",
                     WorkDurationMinutes = 40,
                     ShortBreakMinutes = 10,
-                    LongBreakMinutes = 20
+                    LongBreakMinutes = 20,
+                    IsPreset = true
                 },
                 new TimerSetting
                 {
                     TimerSettingID = 2,
+                    Name = "Standard",
                     WorkDurationMinutes = 60,
                     ShortBreakMinutes = 15,
-                    LongBreakMinutes = 30
+                    LongBreakMinutes = 30,
+                    IsPreset = true
                 }
             );
 

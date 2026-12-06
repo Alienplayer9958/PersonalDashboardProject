@@ -1,9 +1,18 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using PersonalDashboard.Data;
 
 namespace PersonalDashboard.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly ApplicationDbContext _context;
+
+        public HomeController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
         public IActionResult Index()
         {
             return View();
@@ -19,14 +28,14 @@ namespace PersonalDashboard.Controllers
             return View();
         }
 
-        public IActionResult Alainna()
+        public async Task<IActionResult> Dashboard()
         {
-            return View();
-        }
+            var tasks = await _context.Tasks
+                .OrderBy(t => t.IsCompleted)
+                .ThenBy(t => t.DueDate)
+                .ToListAsync();
 
-        public IActionResult Kathryn()
-        {
-            return View();
+            return View(tasks);
         }
     }
 }

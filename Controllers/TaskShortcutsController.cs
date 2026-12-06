@@ -54,7 +54,7 @@ namespace PersonalDashboard.Controllers
         public async Task<IActionResult> Manage(int taskId, List<int>? selectedShortcutIds)
         {
             selectedShortcutIds ??= new List<int>();
-            
+
             var task = await _context.Tasks
                 .Include(t => t.TaskShortcuts)
                 .FirstOrDefaultAsync(t => t.TaskID == taskId);

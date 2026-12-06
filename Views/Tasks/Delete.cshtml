@@ -4,40 +4,65 @@
     ViewData["Title"] = "Delete Task";
 }
 
-<div class="container mt-4">
-    <h1>Delete Task</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/task-details.css" asp-append-version="true" />
+}
 
-    <div class="alert alert-warning mt-3">
-        Are you sure you want to delete this task?
-    </div>
+<div class="task-details-container">
 
-    <div class="card">
-        <div class="card-body">
-            <h4>@Model.Title</h4>
-
-            <p>@Model.Description</p>
-
-            <p>
-                <strong>Due Date:</strong>
-                @(Model.DueDate?.ToString("MM/dd/yyyy") ?? "No due date")
-            </p>
-
-            <p>
-                <strong>Status:</strong>
-                @(Model.IsCompleted ? "Completed" : "Incomplete")
-            </p>
-
-            <form asp-action="Delete" method="post">
-                <input type="hidden" asp-for="TaskID" />
-
-                <button type="submit" class="btn btn-danger">
-                    Confirm Delete
-                </button>
-
-                <a asp-action="Index" class="btn btn-secondary">
-                    Cancel
-                </a>
-            </form>
+    <div class="task-details-header">
+        <div>
+            <h1>Delete Task</h1>
+            <p>Review this task before permanently deleting it.</p>
         </div>
     </div>
+
+    <div class="task-delete-warning">
+
+        <h2>@Model.Title</h2>
+
+        <p>
+            @(string.IsNullOrWhiteSpace(Model.Description)
+                        ? "No description provided."
+                        : Model.Description)
+        </p>
+
+        <div class="task-info-row">
+            <strong>Due Date</strong>
+            <span>
+                @(Model.DueDate?.ToString("MMMM d, yyyy") ?? "No due date")
+            </span>
+        </div>
+
+        <div class="task-info-row">
+            <strong>Status</strong>
+            <span>
+                @(Model.IsCompleted ? "Completed" : "Incomplete")
+            </span>
+        </div>
+
+    </div>
+
+    <div class="task-delete-notice">
+        <strong>Warning:</strong> This action cannot be undone.
+    </div>
+
+    <form asp-action="Delete" method="post" class="task-form">
+
+        <input type="hidden" asp-for="TaskID" />
+
+        <div class="task-form-actions">
+
+            <button type="submit" class="task-delete-button">
+                Confirm Delete
+            </button>
+
+            <a asp-action="Index" class="task-cancel-button">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
 </div>
