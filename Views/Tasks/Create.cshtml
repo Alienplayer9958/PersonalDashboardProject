@@ -4,57 +4,57 @@
     ViewData["Title"] = "Create Task";
 }
 
-<div class="container mt-4">
-    <h1>Create Task</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/task-details.css" asp-append-version="true" />
+}
 
-    <form asp-action="Create" method="post">
-        <div asp-validation-summary="ModelOnly"
-             class="text-danger"></div>
+<div class="task-details-container">
 
-        <div class="mb-3">
-            <label asp-for="Title" class="form-label"></label>
-            <input asp-for="Title" class="form-control" />
-            <span asp-validation-for="Title"
-                  class="text-danger"></span>
+    <div class="task-details-header">
+        <div>
+            <h1>Create Task</h1>
+            <p>Add a new item to your To Do list.</p>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post" class="task-form">
+
+        <div asp-validation-summary="ModelOnly" class="task-validation"></div>
+
+        <div class="task-form-group">
+            <label asp-for="Title">Task Title</label>
+            <input asp-for="Title" placeholder="Enter task title..." />
+            <span asp-validation-for="Title" class="task-validation"></span>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="Description"
-                   class="form-label"></label>
-            <textarea asp-for="Description"
-                      class="form-control"
-                      rows="3"></textarea>
-            <span asp-validation-for="Description"
-                  class="text-danger"></span>
+        <div class="task-form-group">
+            <label asp-for="Description">Description</label>
+            <textarea asp-for="Description" rows="4"
+                      placeholder="Add additional details..."></textarea>
+            <span asp-validation-for="Description" class="task-validation"></span>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="DueDate" class="form-label">
-                Due Date
-            </label>
-            <input asp-for="DueDate"
-                   type="date"
-                   class="form-control" />
-            <span asp-validation-for="DueDate"
-                  class="text-danger"></span>
+        <div class="task-form-group">
+            <label asp-for="DueDate">Due Date</label>
+            <input asp-for="DueDate" type="date" />
+            <span asp-validation-for="DueDate" class="task-validation"></span>
         </div>
 
-        <div class="form-check mb-3">
-            <input asp-for="IsCompleted"
-                   class="form-check-input" />
-            <label asp-for="IsCompleted"
-                   class="form-check-label">
-                Completed
-            </label>
+        <div class="task-form-checkbox">
+            <input asp-for="IsCompleted" />
+            <label asp-for="IsCompleted">Completed</label>
         </div>
 
-        <button type="submit" class="btn btn-primary">
-            Save Task
-        </button>
+        <div class="task-form-actions">
+            <button type="submit" class="task-save-button">
+                Save Task
+            </button>
 
-        <a asp-action="Index" class="btn btn-secondary">
-            Cancel
-        </a>
+            <a asp-action="Index" class="task-cancel-button">
+                Cancel
+            </a>
+        </div>
+
     </form>
 </div>
 

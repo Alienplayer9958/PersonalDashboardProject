@@ -4,72 +4,121 @@
     ViewData["Title"] = "My Tasks";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>My Tasks</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/task-details.css" asp-append-version="true" />
+}
 
-        <a asp-action="Create" class="btn btn-primary">
+<div class="task-details-container task-index-container">
+
+    <div class="task-details-header">
+        <div>
+            <h1>My Tasks</h1>
+            <p>View and manage all your tasks.</p>
+        </div>
+
+        <a asp-action="Create" class="task-save-button">
             + Add Task
         </a>
     </div>
 
     @if (!Model.Any())
     {
-        <p>No tasks have been added yet.</p>
+        <div class="task-index-empty">
+            <h2>No tasks yet</h2>
+            <p>You haven't added any tasks. Create your first task to get started.</p>
+
+            <a asp-action="Create" class="task-save-button">
+                Create Your First Task
+            </a>
+        </div>
     }
     else
     {
-        <table class="table table-striped table-hover">
-            <thead>
-                <tr>
-                    <th>Task</th>
-                    <th>Description</th>
-                    <th>Due Date</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+        <div class="task-index-summary">
+            <span>Total Tasks: @Model.Count()</span>
+            <span>Completed: @Model.Count(t => t.IsCompleted)</span>
+            <span>Remaining: @Model.Count(t => !t.IsCompleted)</span>
+        </div>
 
-            <tbody>
-                @foreach (var task in Model)
-                {
+        <div class="task-table-wrapper">
+            <table class="task-table">
+                <thead>
                     <tr>
-                        <td>@task.Title</td>
-                        <td>@task.Description</td>
-                        <td>
-                            @(task.DueDate?.ToString("MM/dd/yyyy") ?? "No due date")
-                        </td>
-                        <td>
-                            @(task.IsCompleted ? "Completed" : "Incomplete")
-                        </td>
-                        <td>
-                            <a asp-action="Details"
-                               asp-route-id="@task.TaskID"
-                               class="btn btn-sm btn-info">
-                                Details
-                            </a>
-
-                            <a asp-action="Edit"
-                               asp-route-id="@task.TaskID"
-                               class="btn btn-sm btn-warning">
-                                Edit
-                            </a>
-
-                            <a asp-action="Delete"
-                               asp-route-id="@task.TaskID"
-                               class="btn btn-sm btn-danger">
-                                Delete
-                            </a>
-
-                            <a asp-controller="TaskShortcuts"
-                               asp-action="Manage"
-                               asp-route-id="@task.TaskID">
-                                Manage Shortcuts
-                            </a>
-                        </td>
+                        <th>Task</th>
+                        <th>Description</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+
+                <tbody>
+                    @foreach (var task in Model.OrderBy(t => t.IsCompleted).ThenBy(t => t.DueDate))
+                    {
+                        <tr class="@(task.IsCompleted ? "task-table-completed" : "")">
+
+                            <td class="task-table-title">
+                                @task.Title
+                            </td>
+
+                            <td class="task-table-description">
+                                @(string.IsNullOrWhiteSpace(task.Description)
+                                                        ? "—"
+                                                        : task.Description)
+                    </td>
+
+                            <td>
+                                @(task.DueDate?.ToString("MMM d, yyyy") ?? "No due date")
+                            </td>
+
+                            <td>
+                                <span class="task-status @(task.IsCompleted ? "status-completed" : "status-pending")">
+                                    @(task.IsCompleted ? "Completed" : "Incomplete")
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="task-table-actions">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@task.TaskID"
+                                       class="task-table-action">
+                                        Details
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@task.TaskID"
+                                       class="task-table-action">
+                                        Edit
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@task.TaskID"
+                                       class="task-table-action task-table-delete">
+                                        Delete
+                                    </a>
+
+                                    <a asp-controller="TaskShortcuts"
+                                       asp-action="Manage"
+                                       asp-route-id="@task.TaskID"
+                                       class="task-table-action">
+                                        Shortcuts
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                                }
+                </tbody>
+            </table>
+        </div>
     }
+
+    <div class="task-details-footer">
+        <a asp-controller="Home" asp-action="Dashboard">
+            ← Back to Dashboard
+        </a>
+    </div>
+
 </div>

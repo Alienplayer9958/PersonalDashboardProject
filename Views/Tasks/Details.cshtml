@@ -1,48 +1,126 @@
-﻿@model PersonalDashboard.Models.TaskItem
+﻿@section Styles {
+    <link rel="stylesheet" href="~/css/task-details.css" asp-append-version="true" />
+}
+
+@model PersonalDashboard.Models.TaskItem
 
 @{
     ViewData["Title"] = "Task Details";
 }
 
-<div class="container mt-4">
-    <h1>Task Details</h1>
+<div class="task-details-container">
 
-    <div class="card mt-3">
-        <div class="card-body">
-            <h4>@Model.Title</h4>
-
-            <hr />
-
-            <dl class="row">
-                <dt class="col-sm-3">Description</dt>
-                <dd class="col-sm-9">
-                    @(string.IsNullOrWhiteSpace(Model.Description)
-                                        ? "No description"
-                                        : Model.Description)
-                </dd>
-
-                <dt class="col-sm-3">Due Date</dt>
-                <dd class="col-sm-9">
-                    @(Model.DueDate?.ToString("MM/dd/yyyy")
-                                        ?? "No due date")
-                </dd>
-
-                <dt class="col-sm-3">Status</dt>
-                <dd class="col-sm-9">
-                    @(Model.IsCompleted ? "Completed" : "Incomplete")
-                </dd>
-            </dl>
-
-            <a asp-action="Edit"
-               asp-route-id="@Model.TaskID"
-               class="btn btn-warning">
-                Edit Task
-            </a>
-
-            <a asp-action="Index"
-               class="btn btn-secondary">
-                Back to Tasks
-            </a>
+    <div class="task-details-header">
+        <div>
+            <h1>@Model.Title</h1>
+            <p>Task Details</p>
         </div>
+
+        <a asp-controller="Tasks"
+           asp-action="Edit"
+           asp-route-id="@Model.TaskID"
+           class="task-edit-button">
+            Edit Task
+        </a>
     </div>
+
+    <section class="task-details-section">
+        <h2>Task Information</h2>
+
+        <div class="task-info-row">
+            <strong>Description</strong>
+            <span>
+                @(string.IsNullOrWhiteSpace(Model.Description)
+                                ? "No description provided."
+                                : Model.Description)
+            </span>
+        </div>
+
+        <div class="task-info-row">
+            <strong>Due Date</strong>
+            <span>
+                @(Model.DueDate.HasValue
+                                ? Model.DueDate.Value.ToString("MMMM d, yyyy h:mm tt")
+                                : "No due date")
+            </span>
+        </div>
+
+        <div class="task-info-row">
+            <strong>Status</strong>
+            <span>@(Model.IsCompleted ? "Completed" : "Not Completed")</span>
+        </div>
+    </section>
+
+    <section class="task-details-section">
+        <h2>Connected Calendar Events</h2>
+
+        @if (Model.CalendarEvents.Any())
+        {
+            <div class="task-connected-list">
+                @foreach (var calendarEvent in Model.CalendarEvents.OrderBy(e => e.StartDateTime))
+                {
+                    <div class="task-connected-item">
+                        <h3>@calendarEvent.Title</h3>
+
+                        <p>
+                            @(string.IsNullOrWhiteSpace(calendarEvent.Description)
+                                                ? "No description provided."
+                                                : calendarEvent.Description)
+                </p>
+
+                        <span>
+                            @calendarEvent.StartDateTime.ToString("MMMM d, yyyy h:mm tt")
+                            –
+                            @calendarEvent.EndDateTime.ToString("h:mm tt")
+                        </span>
+                    </div>
+                        }
+            </div>
+        }
+        else
+        {
+            <p class="task-empty-message">
+                No calendar events are connected to this task.
+            </p>
+        }
+    </section>
+
+    <section class="task-details-section">
+        <h2>Connected Shortcuts</h2>
+
+        @if (Model.TaskShortcuts.Any())
+        {
+            <div class="task-connected-list">
+                @foreach (var taskShortcut in Model.TaskShortcuts)
+                {
+                    <a href="@taskShortcut.Shortcut.URL"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="task-connected-item task-shortcut-link">
+
+                        @if (!string.IsNullOrWhiteSpace(taskShortcut.Shortcut.Icon))
+                        {
+                            <span>@taskShortcut.Shortcut.Icon</span>
+                        }
+
+                        <strong>@taskShortcut.Shortcut.Name</strong>
+                        <span>Open Shortcut ↗</span>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="task-empty-message">
+                No shortcuts are connected to this task.
+            </p>
+        }
+    </section>
+
+    <div class="task-details-footer">
+        <a asp-controller="Home" asp-action="Dashboard">
+            Back to Dashboard
+        </a>
+    </div>
+
 </div>
