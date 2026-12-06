@@ -4,45 +4,61 @@
     ViewData["Title"] = "Delete Shortcut";
 }
 
-<div class="container mt-4">
-    <h1>Delete Shortcut</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/shortcuts.css" asp-append-version="true" />
+}
 
-    <div class="alert alert-warning mt-3">
-        Are you sure you want to delete this shortcut?
+<div class="shortcut-page-container">
+
+    <div class="shortcut-page-header">
+        <h1>Delete Shortcut</h1>
     </div>
 
-    <div class="card">
-        <div class="card-body">
+    <div class="shortcut-delete-warning">
+        Are you sure you want to delete this shortcut?
+        <br />
+        <strong>This action cannot be undone.</strong>
+    </div>
 
-            <h4>@Model.Name</h4>
+    <div class="shortcut-page-section">
+        <h2>@Model.Name</h2>
 
-            <p>
-                <strong>Website URL:</strong>
-                @Model.URL
-            </p>
+        <div class="shortcut-info-row">
+            <strong>Website URL</strong>
+            <span>@Model.URL</span>
+        </div>
 
-            <p>
-                <strong>Icon:</strong>
-                @(string.IsNullOrWhiteSpace(Model.Icon) ? "No icon assigned" : Model.Icon)
-            </p>
+        <div class="shortcut-info-row">
+            <strong>Icon</strong>
+            <span>
+                @(string.IsNullOrWhiteSpace(Model.Icon)
+                                ? "No icon assigned"
+                                : Model.Icon)
+            </span>
+        </div>
 
-            <p>
-                <strong>Display Order:</strong>
-                @Model.DisplayOrder
-            </p>
+        <div class="shortcut-info-row">
+            <strong>Display Order</strong>
+            <span>@Model.DisplayOrder</span>
+        </div>
 
-            <form asp-action="Delete" method="post">
-                <input type="hidden" name="id" value="@Model.ShortcutID" />
+        <form asp-action="Delete" method="post">
+            <input type="hidden" name="id" value="@Model.ShortcutID" />
 
-                <button type="submit" class="btn btn-danger">
+            <div class="shortcut-page-actions">
+                <button type="submit" class="shortcut-page-button danger">
                     Confirm Delete
                 </button>
 
-                <a asp-action="Index" class="btn btn-secondary">
+                <a asp-action="Index" class="shortcut-page-button">
                     Cancel
                 </a>
-            </form>
-
-        </div>
+            </div>
+        </form>
     </div>
+
+    <div class="shortcut-page-footer">
+        <a asp-controller="Home" asp-action="Dashboard">Back to Dashboard</a>
+    </div>
+
 </div>

@@ -1,61 +1,61 @@
 ﻿@model PersonalDashboard.Models.TimerSetting
 
 @{
-    ViewData["Title"] = "Edit Timer Setting";
+    ViewData["Title"] = "Edit Timer Preset";
 }
 
-<div class="container mt-4">
-    <h1>Edit Timer Setting</h1>
+<link rel="stylesheet" href="~/css/timer-settings.css" asp-append-version="true" />
 
-    <form asp-action="Edit" method="post">
+<div class="timer-settings-page">
+    <h1>Edit Timer Preset</h1>
 
-        <input type="hidden" asp-for="TimerSettingID" />
+    <div class="timer-settings-panel">
+        <form asp-action="Edit" method="post" class="timer-settings-form">
 
-        <div class="mb-3">
-            <label asp-for="WorkDurationMinutes" class="form-label">
-                Work Duration (Minutes)
-            </label>
-            <input asp-for="WorkDurationMinutes"
-                   class="form-control"
-                   type="number"
-                   min="1" />
-            <span asp-validation-for="WorkDurationMinutes"
-                  class="text-danger"></span>
-        </div>
+            <input type="hidden" asp-for="TimerSettingID" />
+            <input type="hidden" asp-for="IsPreset" />
 
-        <div class="mb-3">
-            <label asp-for="ShortBreakMinutes" class="form-label">
-                Short Break (Minutes)
-            </label>
-            <input asp-for="ShortBreakMinutes"
-                   class="form-control"
-                   type="number"
-                   min="1" />
-            <span asp-validation-for="ShortBreakMinutes"
-                  class="text-danger"></span>
-        </div>
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Preset Name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
 
-        <div class="mb-3">
-            <label asp-for="LongBreakMinutes" class="form-label">
-                Long Break (Minutes)
-            </label>
-            <input asp-for="LongBreakMinutes"
-                   class="form-control"
-                   type="number"
-                   min="1" />
-            <span asp-validation-for="LongBreakMinutes"
-                  class="text-danger"></span>
-        </div>
+            <div class="mb-3">
+                <label asp-for="WorkDurationMinutes" class="form-label">
+                    Work Duration (Minutes)
+                </label>
+                <input asp-for="WorkDurationMinutes" class="form-control" type="number" min="1" max="180" />
+                <span asp-validation-for="WorkDurationMinutes" class="text-danger"></span>
+            </div>
 
-        <button type="submit" class="btn btn-primary">
-            Save Changes
-        </button>
+            <div class="mb-3">
+                <label asp-for="ShortBreakMinutes" class="form-label">
+                    Short Break (Minutes)
+                </label>
+                <input asp-for="ShortBreakMinutes" class="form-control" type="number" min="1" max="60" />
+                <span asp-validation-for="ShortBreakMinutes" class="text-danger"></span>
+            </div>
 
-        <a asp-action="Index" class="btn btn-secondary">
-            Cancel
-        </a>
+            <div class="mb-3">
+                <label asp-for="LongBreakMinutes" class="form-label">
+                    Long Break (Minutes)
+                </label>
+                <input asp-for="LongBreakMinutes" class="form-control" type="number" min="1" max="120" />
+                <span asp-validation-for="LongBreakMinutes" class="text-danger"></span>
+            </div>
 
-    </form>
+            <div class="timer-settings-actions">
+                <button type="submit" class="timer-settings-button">
+                    Save Changes
+                </button>
+
+                <a asp-action="Index" class="timer-settings-button">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
 </div>
 
 @section Scripts {

@@ -39,9 +39,14 @@ namespace PersonalDashboard.Controllers
         }
 
         // GET: Shortcuts/Create
-        public IActionResult Create()
+        public IActionResult Create(int? displayOrder)
         {
-            return View();
+            var shortcut = new Shortcut
+            {
+                DisplayOrder = displayOrder ?? 1
+            };
+
+            return View(shortcut);
         }
 
         // POST: Shortcuts/Create

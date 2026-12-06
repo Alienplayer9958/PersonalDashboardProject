@@ -1,0 +1,219 @@
+﻿
+/* ==============================
+   SHORTCUT CREATE / EDIT FORMS
+============================== */
+
+.shortcut-form-container {
+    width: min(1000px, 96%);
+    min-height: calc(100vh - 32px);
+    margin: 16px auto;
+    padding: 12px;
+    background: #242424;
+    border: 6px solid #555;
+    border-radius: 10px;
+    color: #eeeeee;
+    font-family: Georgia, serif;
+}
+
+.shortcut-form-header {
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #414141;
+    border: 1px solid #555;
+    border-radius: 9px;
+}
+
+    .shortcut-form-header h1 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: normal;
+    }
+
+.shortcut-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.shortcut-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.shortcut-form-label {
+    color: #eeeeee;
+    font-size: 15px;
+}
+
+.shortcut-form input[type="text"],
+.shortcut-form input[type="url"],
+.shortcut-form input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    background: #242424;
+    border: 1px solid #555;
+    border-radius: 7px;
+    color: #eeeeee;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.shortcut-form input:focus {
+    outline: none;
+    border-color: #999;
+}
+
+.shortcut-form-help {
+    margin: 0;
+    color: #bbbbbb;
+    font-size: 13px;
+}
+
+/* Icon Picker */
+
+.shortcut-icon-picker {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px;
+    background: #303030;
+    border: 1px solid #555;
+    border-radius: 8px;
+    max-height: 440px;
+    overflow-y: auto;
+}
+
+.shortcut-icon-option {
+    min-width: 0;
+}
+
+    .shortcut-icon-option input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .shortcut-icon-option label {
+        height: 100%;
+        min-height: 95px;
+        padding: 10px 5px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 7px;
+        background: #414141;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease;
+        box-sizing: border-box;
+    }
+
+        .shortcut-icon-option label:hover {
+            background: #505050;
+        }
+
+    .shortcut-icon-option input:checked + label {
+        background: #505050;
+        border-color: #cccccc;
+    }
+
+    .shortcut-icon-option input:focus-visible + label {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+    }
+
+    .shortcut-icon-option img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+    }
+
+    .shortcut-icon-option span {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        color: #dddddd;
+        font-size: 10px;
+        text-align: center;
+    }
+
+/* Validation */
+
+.shortcut-validation {
+    color: #e49a9a;
+    font-size: 13px;
+}
+
+/* Form Actions */
+
+.shortcut-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.shortcut-save-button,
+.shortcut-cancel-button {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #292929;
+    border: 1px solid #666;
+    border-radius: 7px;
+    color: #eeeeee;
+    font-family: Georgia, serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+    .shortcut-save-button:hover,
+    .shortcut-cancel-button:hover {
+        background: #505050;
+        color: #ffffff;
+    }
+
+.shortcut-form-footer {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid #555;
+}
+
+    .shortcut-form-footer a {
+        color: #cccccc;
+        text-decoration: none;
+    }
+
+        .shortcut-form-footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .shortcut-form-container {
+        padding: 8px;
+    }
+
+    .shortcut-icon-picker {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .shortcut-form-actions {
+        flex-direction: column;
+    }
+
+    .shortcut-save-button,
+    .shortcut-cancel-button {
+        text-align: center;
+    }
+}
+
+@media (max-width: 420px) {
+    .shortcut-icon-picker {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

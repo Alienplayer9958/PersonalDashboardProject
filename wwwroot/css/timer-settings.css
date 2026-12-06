@@ -1,0 +1,214 @@
+﻿
+/* =========================================
+   TIMER SETTINGS PAGES
+========================================= */
+
+.timer-settings-page {
+    width: 100%;
+    min-height: calc(100vh - 32px);
+    background-color: #242424;
+    border: 6px solid #555;
+    border-radius: 10px;
+    padding: 20px;
+    color: #eeeeee;
+    font-family: Georgia, serif;
+}
+
+    .timer-settings-page h1 {
+        color: #eeeeee;
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .timer-settings-page h4 {
+        color: #eeeeee;
+        margin-bottom: 15px;
+    }
+
+.timer-settings-panel {
+    background-color: #414141;
+    border: 1px solid #555;
+    border-radius: 9px;
+    padding: 20px;
+    max-width: 700px;
+}
+
+.timer-settings-form {
+    max-width: 600px;
+}
+
+.timer-settings-page .form-label {
+    display: block;
+    color: #eeeeee;
+    margin-bottom: 7px;
+}
+
+.timer-settings-page .form-control {
+    background-color: #292929;
+    border: 1px solid #555;
+    border-radius: 7px;
+    color: #eeeeee;
+    padding: 10px;
+}
+
+    .timer-settings-page .form-control:focus {
+        background-color: #353535;
+        border-color: #888;
+        color: #ffffff;
+        box-shadow: 0 0 0 2px rgba(180, 180, 180, 0.15);
+    }
+
+    .timer-settings-page .form-control::placeholder {
+        color: #aaaaaa;
+    }
+
+.timer-settings-page .text-danger {
+    color: #ff9999 !important;
+    font-size: 13px;
+}
+
+.timer-settings-page .timer-settings-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.timer-settings-page .timer-settings-button {
+    display: inline-block;
+    background-color: #292929;
+    border: 1px solid #666;
+    border-radius: 7px;
+    color: #eeeeee;
+    padding: 10px 16px;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+    .timer-settings-page .timer-settings-button:hover {
+        background-color: #505050;
+        color: #ffffff;
+    }
+
+    .timer-settings-page .timer-settings-button.danger {
+        background-color: #493333;
+        border-color: #805050;
+    }
+
+        .timer-settings-page .timer-settings-button.danger:hover {
+            background-color: #704444;
+        }
+
+.timer-settings-page .timer-settings-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #555;
+    border-radius: 8px;
+}
+
+.timer-settings-page .timer-settings-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    color: #eeeeee;
+    background-color: #414141;
+}
+
+    .timer-settings-page .timer-settings-table th {
+        background-color: #292929;
+        color: #eeeeee;
+        padding: 13px;
+        text-align: left;
+        border-bottom: 2px solid #555;
+        white-space: nowrap;
+    }
+
+    .timer-settings-page .timer-settings-table td {
+        padding: 12px 13px;
+        border-bottom: 1px solid #555;
+        color: #dddddd;
+        vertical-align: middle;
+    }
+
+    .timer-settings-page .timer-settings-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .timer-settings-page .timer-settings-table tr:hover td {
+        background-color: #505050;
+    }
+
+    .timer-settings-page .timer-settings-table a {
+        color: #dddddd;
+        text-decoration: underline;
+    }
+
+        .timer-settings-page .timer-settings-table a:hover {
+            color: #ffffff;
+        }
+
+.timer-settings-page .timer-settings-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid #555;
+}
+
+    .timer-settings-page .timer-settings-detail:last-child {
+        border-bottom: none;
+    }
+
+    .timer-settings-page .timer-settings-detail strong {
+        color: #eeeeee;
+    }
+
+    .timer-settings-page .timer-settings-detail span {
+        color: #dddddd;
+        text-align: right;
+    }
+
+.timer-settings-page .timer-settings-warning {
+    background-color: #493f2e;
+    border: 1px solid #796747;
+    border-radius: 8px;
+    color: #f1dfbd;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+.timer-settings-page .timer-settings-status {
+    display: inline-block;
+    background-color: #292929;
+    border: 1px solid #666;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.timer-settings-page .timer-settings-empty {
+    color: #bbbbbb;
+    padding: 20px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .timer-settings-page {
+        padding: 12px;
+    }
+
+    .timer-settings-panel {
+        padding: 14px;
+    }
+
+    .timer-settings-page .timer-settings-detail {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+        .timer-settings-page .timer-settings-detail span {
+            text-align: left;
+        }
+}

@@ -4,57 +4,111 @@
     ViewData["Title"] = "Calendar Events";
 }
 
-<div class="container mt-4">
-    <h1>Calendar Events</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/calendar-events.css" asp-append-version="true" />
+}
 
-    <p>
-        <a asp-action="Create" class="btn btn-primary">
+<div class="calendar-details-container calendar-index-container">
+
+    <div class="calendar-details-header">
+        <div>
+            <h1>Calendar Events</h1>
+            <p>Manage your scheduled events.</p>
+        </div>
+
+        <a asp-action="Create" class="calendar-save-button">
             Add Calendar Event
         </a>
-    </p>
+    </div>
 
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Start Date</th>
-                <th>End Date</th>
-                <th>Associated Task</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    @if (Model.Any())
+    {
+        <div class="calendar-table-wrapper">
 
-        <tbody>
-            @foreach (var calendarEvent in Model)
-            {
-                <tr>
-                    <td>@calendarEvent.Title</td>
-                    <td>@calendarEvent.StartDateTime.ToString("MM/dd/yyyy h:mm tt")</td>
-                    <td>@calendarEvent.EndDateTime.ToString("MM/dd/yyyy h:mm tt")</td>
-                    <td>
-                        @(calendarEvent.Task?.Title ?? "No associated task")
-                    </td>
-                    <td>
-                        <a asp-action="Details"
-                           asp-route-id="@calendarEvent.EventID">
-                            Details
-                        </a> |
-                        <a asp-action="Edit"
-                           asp-route-id="@calendarEvent.EventID">
-                            Edit
-                        </a> |
-                        <a asp-action="Delete"
-                           asp-route-id="@calendarEvent.EventID">
-                            Delete
-                        </a> |
-                        <a asp-controller="EventShortcuts"
-                           asp-action="Manage"
-                           asp-route-id="@calendarEvent.EventID">
-                            Manage Shortcuts
-                        </a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Associated Task</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var calendarEvent in Model)
+                    {
+                        <tr>
+                            <td class="calendar-table-title">
+                                @calendarEvent.Title
+                            </td>
+
+                            <td>
+                                @calendarEvent.StartDateTime.ToString("MM/dd/yyyy h:mm tt")
+                            </td>
+
+                            <td>
+                                @calendarEvent.EndDateTime.ToString("MM/dd/yyyy h:mm tt")
+                            </td>
+
+                            <td>
+                                @(calendarEvent.Task?.Title ?? "No associated task")
+                            </td>
+
+                            <td>
+                                <div class="calendar-table-actions">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@calendarEvent.EventID"
+                                       class="calendar-table-action">
+                                        Details
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@calendarEvent.EventID"
+                                       class="calendar-table-action">
+                                        Edit
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@calendarEvent.EventID"
+                                       class="calendar-table-action calendar-table-delete">
+                                        Delete
+                                    </a>
+
+                                    <a asp-controller="EventShortcuts"
+                                       asp-action="Manage"
+                                       asp-route-id="@calendarEvent.EventID"
+                                       class="calendar-table-action">
+                                        Shortcuts
+                                    </a>
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    }
+    else
+    {
+        <div class="calendar-index-empty">
+            <h2>No Calendar Events Yet</h2>
+            <p>Create your first event to start organizing your schedule.</p>
+
+            <a asp-action="Create" class="calendar-save-button">
+                Add Calendar Event
+            </a>
+        </div>
+    }
+
+    <div class="calendar-details-footer">
+        <a asp-controller="Home" asp-action="Dashboard">
+            Back to Dashboard
+        </a>
+    </div>
+
 </div>

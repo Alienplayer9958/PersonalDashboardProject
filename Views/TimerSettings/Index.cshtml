@@ -1,51 +1,73 @@
 ﻿@model IEnumerable<PersonalDashboard.Models.TimerSetting>
 
 @{
-    ViewData["Title"] = "Timer Settings";
+    ViewData["Title"] = "Timer Presets";
 }
 
-<div class="container mt-4">
-    <h1>Timer Settings</h1>
+<link rel="stylesheet" href="~/css/timer-settings.css" asp-append-version="true" />
 
-    <p>
-        <a asp-action="Create" class="btn btn-primary">
-            Add Timer Setting
+<div class="timer-settings-page">
+    <h1>Timer Presets</h1>
+
+    <div class="timer-settings-actions">
+        <a asp-controller="Home"
+           asp-action="Dashboard" class="timer-settings-button">
+            Back to Dashboard
         </a>
-    </p>
 
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Work Duration</th>
-                <th>Short Break</th>
-                <th>Long Break</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="timer-settings-actions" style="margin-top: 0; margin-bottom: 20px;">
+        <a asp-action="Create" class="timer-settings-button">
+            + Add Timer Preset
+        </a>
+    </div>
 
-        <tbody>
-            @foreach (var timer in Model)
-            {
+    <div class="timer-settings-table-wrapper">
+        <table class="timer-settings-table">
+            <thead>
                 <tr>
-                    <td>@timer.WorkDurationMinutes minutes</td>
-                    <td>@timer.ShortBreakMinutes minutes</td>
-                    <td>@timer.LongBreakMinutes minutes</td>
-                    <td>
-                        <a asp-action="Details"
-                           asp-route-id="@timer.TimerSettingID">
-                            Details
-                        </a> |
-                        <a asp-action="Edit"
-                           asp-route-id="@timer.TimerSettingID">
-                            Edit
-                        </a> |
-                        <a asp-action="Delete"
-                           asp-route-id="@timer.TimerSettingID">
-                            Delete
-                        </a>
-                    </td>
+                    <th>Preset Name</th>
+                    <th>Work Duration</th>
+                    <th>Short Break</th>
+                    <th>Long Break</th>
+                    <th>Type</th>
+                    <th>Actions</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var timer in Model)
+                    {
+                        <tr>
+                            <td>@timer.Name</td>
+                            <td>@timer.WorkDurationMinutes minutes</td>
+                            <td>@timer.ShortBreakMinutes minutes</td>
+                            <td>@timer.LongBreakMinutes minutes</td>
+                            <td>
+                                <span class="timer-settings-status">
+                                    @(timer.IsPreset ? "Built-in" : "Custom")
+                                </span>
+                            </td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@timer.TimerSettingID">Details</a>
+                                |
+                                <a asp-action="Edit" asp-route-id="@timer.TimerSettingID">Edit</a>
+                                |
+                                <a asp-action="Delete" asp-route-id="@timer.TimerSettingID">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="timer-settings-empty">
+                            No timer presets have been created yet.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>

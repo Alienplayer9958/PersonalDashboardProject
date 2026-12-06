@@ -1,50 +1,49 @@
 ﻿@model PersonalDashboard.Models.TimerSetting
 
 @{
-    ViewData["Title"] = "Delete Timer Setting";
+    ViewData["Title"] = "Delete Timer Preset";
 }
 
-<div class="container mt-4">
-    <h1>Delete Timer Setting</h1>
+<link rel="stylesheet" href="~/css/timer-settings.css" asp-append-version="true" />
 
-    <div class="alert alert-warning mt-3">
-        Are you sure you want to delete this timer configuration?
-    </div>
+<div class="timer-settings-page">
+    <h1>Delete Timer Preset</h1>
 
-    <div class="card">
-        <div class="card-body">
+    <div class="timer-settings-panel">
+        <div class="timer-settings-warning">
+            Are you sure you want to delete this timer preset?
+            This action cannot be undone.
+        </div>
 
-            <h4>Timer Configuration #@Model.TimerSettingID</h4>
+        <h4>@Model.Name</h4>
 
-            <p>
-                <strong>Work Duration:</strong>
-                @Model.WorkDurationMinutes minutes
-            </p>
+        <div class="timer-settings-detail">
+            <strong>Work Duration</strong>
+            <span>@Model.WorkDurationMinutes minutes</span>
+        </div>
 
-            <p>
-                <strong>Short Break:</strong>
-                @Model.ShortBreakMinutes minutes
-            </p>
+        <div class="timer-settings-detail">
+            <strong>Short Break</strong>
+            <span>@Model.ShortBreakMinutes minutes</span>
+        </div>
 
-            <p>
-                <strong>Long Break:</strong>
-                @Model.LongBreakMinutes minutes
-            </p>
+        <div class="timer-settings-detail">
+            <strong>Long Break</strong>
+            <span>@Model.LongBreakMinutes minutes</span>
+        </div>
 
-            <form asp-action="Delete" method="post">
-                <input type="hidden"
-                       name="id"
-                       value="@Model.TimerSettingID" />
+        <form asp-action="Delete" method="post">
+            <input type="hidden" name="id" value="@Model.TimerSettingID" />
 
-                <button type="submit" class="btn btn-danger">
+            <div class="timer-settings-actions">
+                <button type="submit" class="timer-settings-button danger">
                     Confirm Delete
                 </button>
 
-                <a asp-action="Index" class="btn btn-secondary">
+                <a asp-action="Index" class="timer-settings-button">
                     Cancel
                 </a>
-            </form>
-
-        </div>
+            </div>
+        </form>
     </div>
 </div>

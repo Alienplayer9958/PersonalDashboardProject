@@ -153,10 +153,54 @@
         background-color: #555;
     }
 
+.todo-complete-form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.calendar-day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    gap: 4px;
+}
+
+.calendar-task-star {
+    display: block;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+    visibility: visible;
+    opacity: 1;
+}
+
+.calendar-date-number {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+    .calendar-date-number:hover {
+        text-decoration: underline;
+    }
+
 /* Calendar */
 
 .calendar-panel {
     flex: 1;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
 }
 
 .calendar-heading {
@@ -165,23 +209,74 @@
     margin-bottom: 8px;
 }
 
+.calendar-nav {
+    color: #ddd;
+    text-decoration: none;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+    .calendar-nav:hover {
+        background-color: #555;
+        color: white;
+    }
+
 .calendar-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: auto repeat(6, minmax(0, 1fr));
     gap: 4px;
     flex: 1;
-    align-content: start;
+    min-height: 0;
+}
+
+.calendar-weekday {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+    padding: 3px 0;
 }
 
 .calendar-day {
     background-color: #353535;
     border-radius: 6px;
-    min-height: 30px;
+    min-width: 0;
+    min-height: 0;
+    padding: 3px;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    overflow: hidden;
 }
+
+.calendar-date-number {
+    font-size: 13px;
+    align-self: center;
+}
+
+.calendar-day.other-month {
+    opacity: 0.35;
+}
+
+.calendar-event {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background-color: #555;
+    color: #eee;
+    text-decoration: none;
+    border-radius: 3px;
+    padding: 2px 3px;
+    font-size: 9px;
+}
+
+    .calendar-event:hover {
+        background-color: #777;
+    }
 
 .calendar-actions {
     display: flex;
@@ -190,7 +285,7 @@
     margin-top: 8px;
 }
 
-    .calendar-actions button {
+    .calendar-actions a {
         background-color: #292929;
         color: #ddd;
         border: none;
@@ -198,8 +293,13 @@
         padding: 7px;
         font-family: inherit;
         font-size: 14px;
-        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
     }
+
+        .calendar-actions a:hover {
+            background-color: #555;
+        }
 
 /* Timer */
 
@@ -253,7 +353,10 @@
         font-size: 13px;
     }
 
-/* Shortcuts */
+
+/* ==============================
+   SHORTCUTS
+============================== */
 
 .shortcuts-panel {
     flex: 1.1;
@@ -261,7 +364,7 @@
 
 .shortcut-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
     gap: 7px;
     height: 100%;
@@ -276,25 +379,48 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 5px;
     min-width: 0;
+    min-height: 0;
+    padding: 5px;
     font-family: inherit;
+    text-decoration: none;
     cursor: pointer;
+    overflow: hidden;
 }
 
     .shortcut-tile:hover {
         background-color: #555;
+        color: #fff;
     }
 
 .shortcut-icon {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
     font-size: 24px;
 }
 
 .shortcut-tile small {
-    font-size: 9px;
+    max-width: 100%;
+    font-size: 10px;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .add-shortcut {
-    font-size: 23px;
+    border: 1px dashed #666;
+    background-color: #303030;
+}
+
+.shortcut-add-icon {
+    font-size: 25px;
+    line-height: 1;
+    color: #aaa;
+}
+
+.add-shortcut:hover {
+    border-color: #aaa;
 }
 
 /* Smaller screens */

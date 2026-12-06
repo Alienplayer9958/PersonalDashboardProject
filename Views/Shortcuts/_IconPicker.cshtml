@@ -1,0 +1,68 @@
+﻿@model PersonalDashboard.Models.Shortcut
+
+@{
+    var iconOptions = new[]
+    {
+        "a.png", "apron.png", "archive.png", "art-and-craft.png",
+        "atom.png", "b.png", "better-health.png", "book (1).png",
+        "book.png", "books.png", "briefcase.png", "browser.png",
+        "c.png", "car.png", "car-key.png", "car-rental.png",
+        "chef (1).png", "chef.png", "coin.png", "console.png",
+        "cooking (1).png", "cooking (2).png", "cooking.png",
+        "d.png", "dna.png", "dollar-symbol.png", "e.png", "f.png",
+        "family.png", "g.png", "globe.png", "h.png", "heart-rate.png",
+        "history.png", "idea (2).png", "idea.png", "iphone.png",
+        "j.png", "k.png", "knitting.png", "l.png", "location-pin.png",
+        "m.png", "moon.png", "n.png", "needle.png", "o.png",
+        "open-padlock.png", "p.png", "paint.png", "paper-crafts.png",
+        "pen-tool (1).png", "pen-tool.png", "phone-call.png",
+        "pillar.png", "pin.png", "puzzle.png", "q.png", "r.png",
+        "s.png", "sewing.png", "sewing-machine.png",
+        "shooting-star.png", "social-work.png", "solar-system.png",
+        "star (1).png", "star (2).png", "star (3).png", "t.png",
+        "test.png", "tools.png", "u.png", "v.png", "w.png",
+        "wood-carving.png", "working-hours.png", "x.png", "y.png",
+        "z.png"
+    };
+}
+
+<div class="shortcut-form-group">
+    <label class="shortcut-form-label">Choose an Icon</label>
+
+    <p class="shortcut-form-help">
+        Select the image you want displayed on your dashboard shortcut.
+    </p>
+
+    <div class="shortcut-icon-picker">
+
+        @foreach (var icon in iconOptions)
+        {
+            var iconId = "icon_" + icon
+            .Replace(" ", "_")
+            .Replace("(", "")
+            .Replace(")", "");
+
+            <div class="shortcut-icon-option">
+
+                <input type="radio"
+                       name="Icon"
+                       id="@iconId"
+                       value="@icon"
+                       checked="@(Model.Icon == icon ||
+                                                  (string.IsNullOrEmpty(Model.Icon) && icon == "book.png"))"
+                   required />
+
+                <label for="@iconId">
+                    <img src="~/images/@icon"
+                         alt="@System.IO.Path.GetFileNameWithoutExtension(icon)"
+                         asp-append-version="true" />
+                    <span>@System.IO.Path.GetFileNameWithoutExtension(icon)</span>
+                </label>
+
+            </div>
+                }
+
+    </div>
+
+    <span asp-validation-for="Icon" class="shortcut-validation"></span>
+</div>

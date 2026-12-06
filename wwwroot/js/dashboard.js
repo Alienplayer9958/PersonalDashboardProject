@@ -86,17 +86,46 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+
     // =================================
-    // QUICK ACCESS MENU
+    // SIDEBAR DROPDOWN MENUS
     // =================================
 
-    const quickMenuToggle = document.getElementById("quickMenuToggle");
-    const quickMenu = document.getElementById("quickMenu");
+    const sidebarMenus = [
+        {
+            toggle: document.getElementById("addMenuToggle"),
+            menu: document.getElementById("addMenu")
+        },
+        {
+            toggle: document.getElementById("viewMenuToggle"),
+            menu: document.getElementById("viewMenu")
+        },
+        {
+            toggle: document.getElementById("editMenuToggle"),
+            menu: document.getElementById("editMenu")
+        }
+    ];
 
-    quickMenuToggle.addEventListener("click", function () {
-        quickMenu.classList.toggle("open");
+    // Open one menu at a time
+    sidebarMenus.forEach(function (item) {
+
+        item.toggle.addEventListener("click", function (event) {
+            event.stopPropagation();
+
+            const wasOpen = item.menu.classList.contains("open");
+
+            // Close all menus first
+            sidebarMenus.forEach(function (other) {
+                other.menu.classList.remove("open");
+            });
+
+            // Open the selected menu if it was previously closed
+            if (!wasOpen) {
+                item.menu.classList.add("open");
+            }
+        });
+
     });
-
 
     // =================================
     // TIMER
@@ -435,18 +464,24 @@ document.addEventListener("DOMContentLoaded", function () {
         if (event.key === "Escape") {
             closeSettings();
             timerModeMenu.classList.remove("open", "open-up");
-            quickMenu.classList.remove("open");
+            sidebarMenus.forEach(function (item) {
+                item.menu.classList.remove("open");
+            });
         }
     });
 
     document.addEventListener("click", function (event) {
+
         if (!event.target.closest(".quick-menu-container")) {
-            quickMenu.classList.remove("open");
+            sidebarMenus.forEach(function (item) {
+                item.menu.classList.remove("open");
+            });
         }
 
         if (!event.target.closest(".timer-display")) {
             timerModeMenu.classList.remove("open", "open-up");
         }
+
     });
 
 
