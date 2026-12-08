@@ -233,8 +233,16 @@ namespace PersonalDashboard.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TimerSettingID"));
 
+                    b.Property<bool>("IsPreset")
+                        .HasColumnType("bit");
+
                     b.Property<int>("LongBreakMinutes")
                         .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<int>("ShortBreakMinutes")
                         .HasColumnType("int");
@@ -250,14 +258,18 @@ namespace PersonalDashboard.Migrations
                         new
                         {
                             TimerSettingID = 1,
+                            IsPreset = true,
                             LongBreakMinutes = 20,
+                            Name = "Focused Study",
                             ShortBreakMinutes = 10,
                             WorkDurationMinutes = 40
                         },
                         new
                         {
                             TimerSettingID = 2,
+                            IsPreset = true,
                             LongBreakMinutes = 30,
+                            Name = "Standard",
                             ShortBreakMinutes = 15,
                             WorkDurationMinutes = 60
                         });
