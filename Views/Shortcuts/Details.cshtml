@@ -4,43 +4,65 @@
     ViewData["Title"] = "Shortcut Details";
 }
 
-<div class="container mt-4">
-    <h1>Shortcut Details</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/shortcuts.css" asp-append-version="true" />
+}
 
-    <div class="card mt-3">
-        <div class="card-body">
+<div class="shortcut-page-container">
 
-            <h4>@Model.Name</h4>
+    <div class="shortcut-page-header">
+        <h1>Shortcut Details</h1>
+    </div>
 
-            <hr />
+    <div class="shortcut-page-section">
+        <h2>@Model.Name</h2>
 
-            <p>
-                <strong>Website URL:</strong>
+        <div class="shortcut-info-row">
+            <strong>Website URL</strong>
+            <span>
                 <a href="@Model.URL" target="_blank" rel="noopener noreferrer">
                     @Model.URL
                 </a>
-            </p>
+            </span>
+        </div>
 
-            <p>
-                <strong>Icon:</strong>
-                @(string.IsNullOrWhiteSpace(Model.Icon) ? "No icon assigned" : Model.Icon)
-            </p>
+        <div class="shortcut-info-row">
+            <strong>Icon</strong>
+            <span>
+                @if (!string.IsNullOrWhiteSpace(Model.Icon))
+                {
+                    <img src="~/images/@Model.Icon"
+                         alt="@Model.Name icon"
+                         class="shortcut-table-icon" />
+                    <span>@Model.Icon</span>
+                }
+                else
+                {
+                    <span>No icon assigned</span>
+                }
+            </span>
+        </div>
 
-            <p>
-                <strong>Display Order:</strong>
-                @Model.DisplayOrder
-            </p>
+        <div class="shortcut-info-row">
+            <strong>Display Order</strong>
+            <span>@Model.DisplayOrder</span>
+        </div>
 
+        <div class="shortcut-page-actions">
             <a asp-action="Edit"
                asp-route-id="@Model.ShortcutID"
-               class="btn btn-primary">
+               class="shortcut-page-button">
                 Edit Shortcut
             </a>
 
-            <a asp-action="Index" class="btn btn-secondary">
+            <a asp-action="Index" class="shortcut-page-button">
                 Back to Shortcuts
             </a>
-
         </div>
     </div>
+
+    <div class="shortcut-page-footer">
+        <a asp-controller="Home" asp-action="Dashboard">Back to Dashboard</a>
+    </div>
+
 </div>

@@ -5,48 +5,82 @@
     var shortcuts = (List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.Shortcuts;
 }
 
-<div class="container mt-4">
-    <h1>Manage Event Shortcuts</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/event-shortcuts.css" asp-append-version="true" />
+}
 
-    <h5 class="mt-3">Event: @calendarEvent.Title</h5>
+<div class="event-shortcuts-container">
 
-    <p>Select the shortcuts you want associated with this calendar event.</p>
+    <div class="event-shortcuts-header">
+        <div>
+            <h1>Manage Event Shortcuts</h1>
+            <p>Choose which shortcuts are connected to this event.</p>
+        </div>
+    </div>
+
+    <div class="event-shortcuts-event">
+        <h2>Event: @calendarEvent.Title</h2>
+    </div>
+
+    <p class="event-shortcuts-description">
+        Select the shortcuts you want associated with this calendar event.
+    </p>
 
     <form asp-action="Manage" method="post">
+
         <input type="hidden" name="eventId" value="@calendarEvent.EventID" />
 
         @if (shortcuts.Any())
         {
-            @foreach (var shortcut in shortcuts)
-            {
-                <div class="form-check mb-2">
-                    <input class="form-check-input"
-                           type="checkbox"
-                           name="selectedShortcutIds"
-                           value="@shortcut.Value"
-                           id="shortcut_@shortcut.Value"
-                           checked="@shortcut.Selected" />
+            <div class="event-shortcuts-list">
 
-                    <label class="form-check-label"
-                           for="shortcut_@shortcut.Value">
-                        @shortcut.Text
-                    </label>
-                </div>
-            }
+                @foreach (var shortcut in shortcuts)
+                {
+                    <div class="event-shortcut-option">
+
+                        <input type="checkbox"
+                               name="selectedShortcutIds"
+                               value="@shortcut.Value"
+                               id="shortcut_@shortcut.Value"
+                               checked="@shortcut.Selected" />
+
+                        <label for="shortcut_@shortcut.Value">
+                            @shortcut.Text
+                        </label>
+
+                    </div>
+                }
+
+            </div>
         }
         else
         {
-            <p>No shortcuts have been created yet.</p>
+            <div class="event-shortcuts-empty">
+                <p>No shortcuts have been created yet.</p>
+                <p>Create shortcuts before associating them with this event.</p>
+            </div>
         }
 
-        <button type="submit" class="btn btn-primary mt-3">
-            Save Associations
-        </button>
+        <div class="event-shortcuts-actions">
 
-        <a asp-controller="CalendarEvents"
-           asp-action="Index"
-           class="btn btn-secondary mt-3">
-            Cancel
-        </a>
+            <button type="submit" class="event-shortcuts-save">
+                Save Associations
+            </button>
+
+            <a asp-controller="CalendarEvents"
+               asp-action="Index"
+               class="event-shortcuts-cancel">
+                Cancel
+            </a>
+
+        </div>
+
     </form>
+
+    <div class="event-shortcuts-footer">
+        <a asp-controller="Home" asp-action="Dashboard">
+            Back to Dashboard
+        </a>
+    </div>
+
 </div>

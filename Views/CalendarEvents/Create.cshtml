@@ -4,46 +4,71 @@
     ViewData["Title"] = "Add Calendar Event";
 }
 
-<div class="container mt-4">
-    <h1>Add Calendar Event</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/calendar-events.css" asp-append-version="true" />
+}
 
-    <form asp-action="Create" method="post">
+<div class="calendar-details-container">
 
-        <div class="mb-3">
-            <label asp-for="Title" class="form-label">Event Title</label>
-            <input asp-for="Title" class="form-control" />
-            <span asp-validation-for="Title" class="text-danger"></span>
+    <div class="calendar-details-header">
+        <div>
+            <h1>Add Calendar Event</h1>
+            <p>Create a new event for your calendar.</p>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post" class="calendar-form">
+
+        <div class="calendar-form-group">
+            <label asp-for="Title">Event Title</label>
+            <input asp-for="Title" placeholder="Enter event title" />
+            <span asp-validation-for="Title" class="calendar-validation"></span>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label">Description</label>
-            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
-            <span asp-validation-for="Description" class="text-danger"></span>
+        <div class="calendar-form-group">
+            <label asp-for="Description">Description</label>
+            <textarea asp-for="Description" rows="3"
+                      placeholder="Add details about this event..."></textarea>
+            <span asp-validation-for="Description" class="calendar-validation"></span>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="StartDateTime" class="form-label">Start Date and Time</label>
-            <input asp-for="StartDateTime" type="datetime-local" class="form-control" />
-            <span asp-validation-for="StartDateTime" class="text-danger"></span>
+        <div class="calendar-form-group">
+            <label asp-for="StartDateTime">Start Date and Time</label>
+            <input asp-for="StartDateTime" type="datetime-local" />
+            <span asp-validation-for="StartDateTime" class="calendar-validation"></span>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="EndDateTime" class="form-label">End Date and Time</label>
-            <input asp-for="EndDateTime" type="datetime-local" class="form-control" />
-            <span asp-validation-for="EndDateTime" class="text-danger"></span>
+        <div class="calendar-form-group">
+            <label asp-for="EndDateTime">End Date and Time</label>
+            <input asp-for="EndDateTime" type="datetime-local" />
+            <span asp-validation-for="EndDateTime" class="calendar-validation"></span>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="TaskID" class="form-label">Associated Task (Optional)</label>
-            <select asp-for="TaskID" asp-items="ViewBag.TaskID" class="form-select">
+        <div class="calendar-form-group">
+            <label asp-for="TaskID">Associated Task (Optional)</label>
+            <select asp-for="TaskID" asp-items="ViewBag.TaskID">
                 <option value="">No associated task</option>
             </select>
         </div>
 
-        <button type="submit" class="btn btn-primary">Save Event</button>
-        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        <div class="calendar-form-actions">
+            <button type="submit" class="calendar-save-button">
+                Save Event
+            </button>
+
+            <a asp-action="Index" class="calendar-cancel-button">
+                Cancel
+            </a>
+        </div>
 
     </form>
+
+    <div class="calendar-details-footer">
+        <a asp-controller="Home" asp-action="Dashboard">
+            Back to Dashboard
+        </a>
+    </div>
+
 </div>
 
 @section Scripts {

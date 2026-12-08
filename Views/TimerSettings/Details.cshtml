@@ -1,44 +1,53 @@
 ﻿@model PersonalDashboard.Models.TimerSetting
 
 @{
-    ViewData["Title"] = "Timer Setting Details";
+    ViewData["Title"] = "Timer Preset Details";
 }
 
-<div class="container mt-4">
-    <h1>Timer Setting Details</h1>
+<link rel="stylesheet" href="~/css/timer-settings.css" asp-append-version="true" />
 
-    <div class="card mt-3">
-        <div class="card-body">
+<div class="timer-settings-page">
+    <h1>Timer Preset Details</h1>
 
-            <h4>Timer Configuration #@Model.TimerSettingID</h4>
+    <div class="timer-settings-panel">
+        <h4>@Model.Name</h4>
 
-            <hr />
+        <div class="timer-settings-detail">
+            <strong>Preset ID</strong>
+            <span>@Model.TimerSettingID</span>
+        </div>
 
-            <p>
-                <strong>Work Duration:</strong>
-                @Model.WorkDurationMinutes minutes
-            </p>
+        <div class="timer-settings-detail">
+            <strong>Work Duration</strong>
+            <span>@Model.WorkDurationMinutes minutes</span>
+        </div>
 
-            <p>
-                <strong>Short Break:</strong>
-                @Model.ShortBreakMinutes minutes
-            </p>
+        <div class="timer-settings-detail">
+            <strong>Short Break</strong>
+            <span>@Model.ShortBreakMinutes minutes</span>
+        </div>
 
-            <p>
-                <strong>Long Break:</strong>
-                @Model.LongBreakMinutes minutes
-            </p>
+        <div class="timer-settings-detail">
+            <strong>Long Break</strong>
+            <span>@Model.LongBreakMinutes minutes</span>
+        </div>
 
-            <a asp-action="Edit"
-               asp-route-id="@Model.TimerSettingID"
-               class="btn btn-primary">
-                Edit Timer Setting
+        <div class="timer-settings-detail">
+            <strong>Preset Type</strong>
+            <span>
+                @(Model.IsPreset ? "Built-in Preset" : "Custom Preset")
+            </span>
+        </div>
+
+        <div class="timer-settings-actions">
+            <a asp-action="Edit" asp-route-id="@Model.TimerSettingID"
+               class="timer-settings-button">
+                Edit Preset
             </a>
 
-            <a asp-action="Index" class="btn btn-secondary">
-                Back to Timer Settings
+            <a asp-action="Index" class="timer-settings-button">
+                Back to Timer Presets
             </a>
-
         </div>
     </div>
 </div>

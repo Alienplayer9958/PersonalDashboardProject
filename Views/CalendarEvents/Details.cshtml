@@ -4,48 +4,89 @@
     ViewData["Title"] = "Calendar Event Details";
 }
 
-<div class="container mt-4">
-    <h1>Calendar Event Details</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/calendar-events.css" asp-append-version="true" />
+}
 
-    <div class="card mt-3">
-        <div class="card-body">
+<div class="calendar-details-container">
 
-            <h4>@Model.Title</h4>
+    <div class="calendar-details-header">
+        <div>
+            <h1>Calendar Event Details</h1>
+            <p>View information about this calendar event.</p>
+        </div>
 
-            <hr />
+        <a asp-action="Edit"
+           asp-route-id="@Model.EventID"
+           class="calendar-edit-button">
+            Edit Event
+        </a>
+    </div>
 
-            <p>
-                <strong>Description:</strong>
+    <div class="calendar-details-section">
+
+        <h2>@Model.Title</h2>
+
+        <div class="calendar-info-row">
+            <strong>Description</strong>
+            <span>
                 @(string.IsNullOrWhiteSpace(Model.Description)
                                 ? "No description provided"
                                 : Model.Description)
-            </p>
-
-            <p>
-                <strong>Start:</strong>
-                @Model.StartDateTime.ToString("MM/dd/yyyy h:mm tt")
-            </p>
-
-            <p>
-                <strong>End:</strong>
-                @Model.EndDateTime.ToString("MM/dd/yyyy h:mm tt")
-            </p>
-
-            <p>
-                <strong>Associated Task:</strong>
-                @(Model.Task?.Title ?? "No associated task")
-            </p>
-
-            <a asp-action="Edit"
-               asp-route-id="@Model.EventID"
-               class="btn btn-primary">
-                Edit Event
-            </a>
-
-            <a asp-action="Index" class="btn btn-secondary">
-                Back to Calendar Events
-            </a>
-
+            </span>
         </div>
+
+        <div class="calendar-info-row">
+            <strong>Start Date</strong>
+            <span>@Model.StartDateTime.ToString("MMMM dd, yyyy")</span>
+        </div>
+
+        <div class="calendar-info-row">
+            <strong>Start Time</strong>
+            <span>@Model.StartDateTime.ToString("h:mm tt")</span>
+        </div>
+
+        <div class="calendar-info-row">
+            <strong>End Date</strong>
+            <span>@Model.EndDateTime.ToString("MMMM dd, yyyy")</span>
+        </div>
+
+        <div class="calendar-info-row">
+            <strong>End Time</strong>
+            <span>@Model.EndDateTime.ToString("h:mm tt")</span>
+        </div>
+
+        <div class="calendar-info-row">
+            <strong>Associated Task</strong>
+            <span>@(Model.Task?.Title ?? "No associated task")</span>
+        </div>
+
     </div>
+
+    <div class="calendar-form-actions">
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.EventID"
+           class="calendar-edit-button">
+            Edit Event
+        </a>
+
+        <a asp-action="Delete"
+           asp-route-id="@Model.EventID"
+           class="calendar-delete-button">
+            Delete Event
+        </a>
+
+        <a asp-action="Index" class="calendar-cancel-button">
+            Back to Calendar Events
+        </a>
+
+    </div>
+
+    <div class="calendar-details-footer">
+        <a asp-controller="Home" asp-action="Dashboard">
+            Back to Dashboard
+        </a>
+    </div>
+
 </div>

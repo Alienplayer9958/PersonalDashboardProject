@@ -1,0 +1,465 @@
+﻿
+/* =========================================
+   SHORTCUT PAGES - MAIN CONTAINER
+========================================= */
+
+.shortcut-page-container {
+    width: min(1400px, 98%);
+    min-height: calc(100vh - 32px);
+    margin: 16px auto;
+    padding: 12px;
+    box-sizing: border-box;
+    background-color: #242424;
+    border: 6px solid #555;
+    border-radius: 10px;
+    color: #eeeeee;
+    font-family: Georgia, serif;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.shortcut-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px;
+    margin-bottom: 10px;
+    background-color: #414141;
+    border: 1px solid #555;
+    border-radius: 9px;
+}
+
+    .shortcut-page-header h1 {
+        margin: 0;
+        padding: 7px 12px;
+        background-color: #242424;
+        border-radius: 8px;
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: normal;
+    }
+
+/* =========================================
+   PANELS
+========================================= */
+
+.shortcut-page-section {
+    margin-top: 10px;
+    padding: 14px;
+    background-color: #414141;
+    border: 1px solid #555;
+    border-radius: 9px;
+}
+
+    .shortcut-page-section h2 {
+        margin: 0 0 10px;
+        padding: 6px 10px;
+        background-color: #242424;
+        border-radius: 8px;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: normal;
+    }
+
+/* =========================================
+   BUTTONS AND LINKS
+========================================= */
+
+.shortcut-page-button,
+.shortcut-table-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    background-color: #292929;
+    border: 1px solid #555;
+    border-radius: 7px;
+    color: #eeeeee;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+    .shortcut-page-button:hover,
+    .shortcut-table-action:hover {
+        background-color: #606060;
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .shortcut-page-button.danger,
+    .shortcut-table-delete {
+        background-color: #493737;
+        border-color: #755555;
+    }
+
+        .shortcut-page-button.danger:hover,
+        .shortcut-table-delete:hover {
+            background-color: #674747;
+            color: #ffffff;
+        }
+
+.shortcut-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.shortcut-page-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+/* =========================================
+   CREATE AND EDIT FORMS
+========================================= */
+
+.shortcut-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 14px;
+    background-color: #414141;
+    border: 1px solid #555;
+    border-radius: 9px;
+}
+
+.shortcut-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.shortcut-form-label {
+    color: #dddddd;
+    font-size: 13px;
+}
+
+.shortcut-form-group input[type="text"],
+.shortcut-form-group input[type="url"],
+.shortcut-form-group input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 10px;
+    background-color: #242424;
+    border: 1px solid #555;
+    border-radius: 7px;
+    color: #eeeeee;
+    font-family: Georgia, serif;
+    font-size: 13px;
+}
+
+.shortcut-form-group input:focus {
+    outline: none;
+    border-color: #999999;
+    background-color: #292929;
+}
+
+.shortcut-form-group input::placeholder {
+    color: #888888;
+}
+
+.shortcut-form-help {
+    margin: 0;
+    color: #aaaaaa;
+    font-size: 12px;
+}
+
+.shortcut-validation {
+    color: #d5aaaa;
+    font-size: 11px;
+}
+
+/* =========================================
+   ICON PICKER
+========================================= */
+
+.shortcut-icon-picker {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px;
+    background-color: #353535;
+    border: 1px solid #555;
+    border-radius: 8px;
+    max-height: 440px;
+    overflow-y: auto;
+}
+
+.shortcut-icon-option {
+    min-width: 0;
+}
+
+    .shortcut-icon-option input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .shortcut-icon-option label {
+        height: 100%;
+        min-height: 95px;
+        padding: 10px 5px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 7px;
+        background-color: #414141;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+        box-sizing: border-box;
+    }
+
+        .shortcut-icon-option label:hover {
+            background-color: #505050;
+        }
+
+    .shortcut-icon-option input:checked + label {
+        background-color: #505050;
+        border-color: #cccccc;
+    }
+
+    .shortcut-icon-option input:focus-visible + label {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+    }
+
+    .shortcut-icon-option img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+    }
+
+    .shortcut-icon-option span {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        color: #dddddd;
+        font-size: 10px;
+        text-align: center;
+    }
+
+/* =========================================
+   SHORTCUT DETAILS
+========================================= */
+
+.shortcut-info-row {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 12px;
+    padding: 9px 10px;
+    margin-bottom: 5px;
+    background-color: #353535;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+    .shortcut-info-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .shortcut-info-row strong {
+        color: #bbbbbb;
+        font-weight: normal;
+    }
+
+    .shortcut-info-row span,
+    .shortcut-info-row a {
+        color: #eeeeee;
+        overflow-wrap: anywhere;
+    }
+
+        .shortcut-info-row a:hover {
+            color: #ffffff;
+        }
+
+/* =========================================
+   DELETE CONFIRMATION
+========================================= */
+
+.shortcut-delete-warning {
+    margin-top: 10px;
+    padding: 14px;
+    background-color: #493737;
+    border: 1px solid #755555;
+    border-radius: 9px;
+    color: #e0c5c5;
+    font-size: 13px;
+}
+
+    .shortcut-delete-warning strong {
+        color: #ffffff;
+    }
+
+/* =========================================
+   INDEX TABLE
+========================================= */
+
+.shortcut-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #414141;
+    border: 1px solid #555;
+    border-radius: 9px;
+}
+
+.shortcut-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #eeeeee;
+    font-family: Georgia, serif;
+    font-size: 12px;
+}
+
+    .shortcut-table th {
+        padding: 11px 10px;
+        background-color: #242424;
+        color: #dddddd;
+        text-align: left;
+        font-weight: normal;
+        white-space: nowrap;
+    }
+
+    .shortcut-table td {
+        padding: 10px;
+        border-top: 1px solid #505050;
+        vertical-align: middle;
+    }
+
+    .shortcut-table tbody tr {
+        background-color: #414141;
+        transition: background-color 0.2s ease;
+    }
+
+        .shortcut-table tbody tr:hover {
+            background-color: #505050;
+        }
+
+    .shortcut-table a:not(.shortcut-table-action) {
+        color: #dddddd;
+        overflow-wrap: anywhere;
+    }
+
+        .shortcut-table a:not(.shortcut-table-action):hover {
+            color: #ffffff;
+        }
+
+.shortcut-table-icon {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.shortcut-table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 190px;
+}
+
+.shortcut-table-action {
+    padding: 5px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   EMPTY LIST
+========================================= */
+
+.shortcut-empty-message {
+    margin-top: 10px;
+    padding: 35px 15px;
+    background-color: #414141;
+    border: 1px solid #555;
+    border-radius: 9px;
+    color: #aaaaaa;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.shortcut-page-footer {
+    margin-top: 12px;
+    padding: 10px;
+    border-top: 1px solid #555;
+}
+
+    .shortcut-page-footer a {
+        color: #cccccc;
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+        .shortcut-page-footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 700px) {
+    .shortcut-page-container {
+        width: 96%;
+        min-height: calc(100vh - 20px);
+        margin: 10px auto;
+        padding: 8px;
+        border-width: 4px;
+    }
+
+    .shortcut-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .shortcut-page-header h1 {
+            font-size: 16px;
+        }
+
+    .shortcut-info-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .shortcut-icon-picker {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .shortcut-form-actions,
+    .shortcut-page-actions {
+        flex-direction: column;
+    }
+
+        .shortcut-form-actions a,
+        .shortcut-form-actions button,
+        .shortcut-page-actions a,
+        .shortcut-page-actions button {
+            width: 100%;
+        }
+
+    .shortcut-table {
+        min-width: 750px;
+    }
+}
+
+@media (max-width: 420px) {
+    .shortcut-icon-picker {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

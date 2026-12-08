@@ -15,6 +15,7 @@ namespace PersonalDashboard.Controllers
             _context = context;
         }
 
+        public async Task<IActionResult> Index()
         // GET: Tasks
         /*public async Task<IActionResult> Index()
         {
@@ -49,7 +50,6 @@ namespace PersonalDashboard.Controllers
             return View(tasks);
         }
 
-        // GET: Tasks/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -71,13 +71,11 @@ namespace PersonalDashboard.Controllers
             return View(task);
         }
 
-        // GET: Tasks/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Tasks/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(TaskItem task)
@@ -93,7 +91,6 @@ namespace PersonalDashboard.Controllers
             return View(task);
         }
 
-        // GET: Tasks/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -111,7 +108,6 @@ namespace PersonalDashboard.Controllers
             return View(task);
         }
 
-        // POST: Tasks/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, TaskItem task)
@@ -132,7 +128,28 @@ namespace PersonalDashboard.Controllers
             return View(task);
         }
 
-        // GET: Tasks/Delete/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleComplete(int id, int? month, int? year)
+        {
+            var task = await _context.Tasks.FindAsync(id);
+
+            if (task == null)
+            {
+                return NotFound();
+            }
+
+            task.IsCompleted = !task.IsCompleted;
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(
+                "Dashboard",
+                "Home",
+                new { month, year }
+            );
+        }
+
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -151,7 +168,6 @@ namespace PersonalDashboard.Controllers
             return View(task);
         }
 
-        // POST: Tasks/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

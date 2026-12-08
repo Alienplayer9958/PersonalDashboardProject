@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
 }
 
-@model List<PersonalDashboard.Models.TaskItem>
+@model PersonalDashboard.Models.DashboardViewModel
 
 <div class="dashboard-page" id="dashboardPage">
 
@@ -24,27 +24,99 @@
             <i class="fa fa-home" aria-hidden="true"></i>
         </a>
 
-        <!-- Quick Access Menu -->
+        <!-- Add Menu -->
         <div class="quick-menu-container">
-            <button type="button" class="sidebar-button"
-                    id="quickMenuToggle" title="Quick Access">
-                <i class="fa fa-bars" aria-hidden="true"></i>
+            <button type="button" class="sidebar-button sidebar-menu-toggle"
+                    id="addMenuToggle" title="Add">
+                <i class="fa fa-plus" aria-hidden="true"></i>
             </button>
 
-            <div class="quick-menu" id="quickMenu">
+            <div class="quick-menu sidebar-dropdown" id="addMenu">
+                <strong>Add New</strong>
+
                 <a asp-controller="Tasks" asp-action="Create">
-                    <i class="fa fa-plus" aria-hidden="true"></i>
+                    <i class="fa fa-check-square-o"></i>
                     Add Task
                 </a>
 
                 <a asp-controller="CalendarEvents" asp-action="Create">
-                    <i class="fa fa-calendar-plus-o" aria-hidden="true"></i>
+                    <i class="fa fa-calendar-plus-o"></i>
                     Add Event
                 </a>
 
                 <a asp-controller="Shortcuts" asp-action="Create">
-                    <i class="fa fa-link" aria-hidden="true"></i>
+                    <i class="fa fa-link"></i>
                     Add Shortcut
+                </a>
+
+                <a asp-controller="TimerSettings" asp-action="Create">
+                    <i class="fa fa-clock-o"></i>
+                    Add Timer Preset
+                </a>
+
+            </div>
+        </div>
+
+        <!-- View Menu -->
+        <div class="quick-menu-container">
+            <button type="button" class="sidebar-button sidebar-menu-toggle"
+                    id="viewMenuToggle" title="View">
+                <i class="fa fa-eye" aria-hidden="true"></i>
+            </button>
+
+            <div class="quick-menu sidebar-dropdown" id="viewMenu">
+                <strong>View Records</strong>
+
+                <a asp-controller="Tasks" asp-action="Index">
+                    <i class="fa fa-check-square-o"></i>
+                    View Tasks
+                </a>
+
+                <a asp-controller="CalendarEvents" asp-action="Index">
+                    <i class="fa fa-calendar"></i>
+                    View Events
+                </a>
+
+                <a asp-controller="Shortcuts" asp-action="Index">
+                    <i class="fa fa-link"></i>
+                    View Shortcuts
+                </a>
+
+                <a asp-controller="TimerSettings" asp-action="Index">
+                    <i class="fa fa-clock-o"></i>
+                    View Timer Presets
+                </a>
+            </div>
+        </div>
+
+        <!-- Edit Menu -->
+        <div class="quick-menu-container">
+            <button type="button" class="sidebar-button sidebar-menu-toggle"
+                    id="editMenuToggle" title="Edit">
+                <i class="fa fa-pencil" aria-hidden="true"></i>
+            </button>
+
+            <div class="quick-menu sidebar-dropdown" id="editMenu">
+                <strong>Manage Records</strong>
+
+                <a asp-controller="Tasks" asp-action="Index">
+                    <i class="fa fa-pencil"></i>
+                    Edit Tasks
+                </a>
+
+                <a asp-controller="CalendarEvents" asp-action="Index">
+                    <i class="fa fa-pencil"></i>
+                    Edit Events
+                </a>
+
+                <a asp-controller="Shortcuts" asp-action="Index">
+                    <i class="fa fa-pencil"></i>
+                    Edit Shortcuts
+                </a>
+
+                <a asp-controller="TimerSettings" asp-action="Edit">
+                    <i class="fa fa-clock-o"></i>
+                    Edit Timer Presets
                 </a>
             </div>
         </div>
@@ -84,7 +156,7 @@
                 <h2 class="panel-heading">To Do List</h2>
 
                 <div class="todo-list">
-                    @foreach (var task in Model)
+                    @foreach (var task in Model.Tasks)
                     {
                         <div class="todo-item @(task.IsCompleted ? "completed-task" : "")">
 
@@ -99,15 +171,27 @@
                                 <i class="fa fa-bars" aria-hidden="true"></i>
                             </a>
 
-                            <button type="button" class="complete-button"
-                                    title="@(task.IsCompleted ? "Completed" : "Not completed")">
-                                @(task.IsCompleted ? "✓" : "")
-                            </button>
+                            <form asp-controller="Tasks"
+                                  asp-action="ToggleComplete"
+                                  method="post"
+                                  class="todo-complete-form">
+
+                                <input type="hidden" name="id" value="@task.TaskID" />
+                                <input type="hidden" name="month" value="@Model.Month" />
+                                <input type="hidden" name="year" value="@Model.Year" />
+
+                                <button type="submit"
+                                        class="complete-button"
+                                        title="@(task.IsCompleted ? "Mark as incomplete" : "Mark as completed")"
+                                        aria-label="@(task.IsCompleted ? "Mark as incomplete" : "Mark as completed")">
+                                    @(task.IsCompleted ? "✓" : "")
+                                </button>
+                            </form>
 
                         </div>
                     }
 
-                    @for (int i = Model.Count; i < 6; i++)
+                    @for (int i = Model.Tasks.Count; i < 6; i++)
                     {
                         <div class="todo-item empty-task">
                             <span></span>
@@ -119,22 +203,118 @@
 
             <!-- Calendar -->
             <div class="dashboard-panel calendar-panel">
-                <h2 class="panel-heading calendar-heading">November</h2>
+
+                @{
+                    var firstDay = new DateTime(Model.Year, Model.Month, 1);
+                    var previousMonth = firstDay.AddMonths(-1);
+                    var nextMonth = firstDay.AddMonths(1);
+                    int startingOffset = (int)firstDay.DayOfWeek;
+                }
+
+                <div class="calendar-header">
+                    <a asp-controller="Home"
+                       asp-action="Dashboard"
+                       asp-route-month="@previousMonth.Month"
+                       asp-route-year="@previousMonth.Year"
+                       class="calendar-nav"
+                       title="Previous Month">
+                        <i class="fa fa-chevron-left"></i>
+                    </a>
+
+                    <h2 class="panel-heading calendar-heading">
+                        @firstDay.ToString("MMMM yyyy")
+                    </h2>
+
+                    <a asp-controller="Home"
+                       asp-action="Dashboard"
+                       asp-route-month="@nextMonth.Month"
+                       asp-route-year="@nextMonth.Year"
+                       class="calendar-nav"
+                       title="Next Month">
+                        <i class="fa fa-chevron-right"></i>
+                    </a>
+                </div>
 
                 <div class="calendar-grid">
-                    @for (int day = 1; day <= 30; day++)
+
+                    @foreach (var weekday in new[] { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" })
                     {
-                        <div class="calendar-day">@day</div>
+                        <div class="calendar-weekday">@weekday</div>
                     }
+
+                    @for (int i = 0; i < 42; i++)
+                    {
+                        var calendarDate = firstDay.AddDays(i - startingOffset);
+
+                        var dayEvents = Model.CalendarEvents
+                        .Where(e => e.StartDateTime.Date <= calendarDate.Date &&
+                        e.EndDateTime.Date >= calendarDate.Date)
+                        .ToList();
+
+                        var linkedTaskEvents = dayEvents
+                        .Where(e => e.TaskID.HasValue)
+                        .ToList();
+
+                        <div class="calendar-day @(calendarDate.Month != Model.Month ? "other-month" : "")">
+
+                            <div class="calendar-day-header">
+
+                                @if (dayEvents.Any())
+                                {
+                                    <a asp-controller="CalendarEvents"
+                                       asp-action="Details"
+                                       asp-route-id="@dayEvents.First().EventID"
+                                       class="calendar-date-number"
+                                       title="View an event on this date">
+                                        @calendarDate.Day
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="calendar-date-number">
+                                        @calendarDate.Day
+                                    </span>
+                                }
+
+                                @if (linkedTaskEvents.Any())
+                                {
+                                    <img src="@Url.Content("~/images/star.png")"
+                                         class="calendar-task-star"
+                                         alt="Tasks linked to events"
+                                         title="This date has an event linked to a task" />
+                                }
+
+                            </div>
+
+                            @foreach (var calendarEvent in dayEvents)
+                            {
+                                <a asp-controller="CalendarEvents"
+                                   asp-action="Details"
+                                   asp-route-id="@calendarEvent.EventID"
+                                   class="calendar-event"
+                                   title="@calendarEvent.Title">
+                                    @calendarEvent.Title
+                                </a>
+                            }
+
+                        </div>
+                    }
+
                 </div>
 
                 <div class="calendar-actions">
-                    <button>Edit Events</button>
-                    <button>View Events</button>
+                    <a asp-controller="CalendarEvents" asp-action="Index">
+                        Edit Events
+                    </a>
+
+                    <a asp-controller="CalendarEvents" asp-action="Index">
+                        View Events
+                    </a>
                 </div>
+
             </div>
 
-        </section>
+            </section>
 
         <!-- Bottom Section -->
         <section class="dashboard-bottom">
@@ -264,27 +444,51 @@
             <!-- Shortcuts -->
             <div class="dashboard-panel shortcuts-panel">
                 <div class="shortcut-grid">
-                    <div class="shortcut-tile">
-                        <span class="shortcut-icon">★</span>
-                        <small>Math Help</small>
-                    </div>
 
-                    <div class="shortcut-tile">
-                        <span class="shortcut-icon">▶</span>
-                        <small>Youtube</small>
-                    </div>
-
-                    <div class="shortcut-tile">
-                        <span class="shortcut-icon">🎮</span>
-                        <small>Games</small>
-                    </div>
-
-                    @for (int i = 0; i < 9; i++)
+                    @for (int position = 1; position <= 15; position++)
                     {
-                        <button type="button" class="shortcut-tile add-shortcut">
-                            +
-                        </button>
+                        var shortcut = Model.Shortcuts
+                        .FirstOrDefault(s => s.DisplayOrder == position);
+
+                        if (shortcut != null)
+                        {
+                            <a href="@shortcut.URL"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="shortcut-tile"
+                               title="@shortcut.Name">
+
+                                @if (!string.IsNullOrWhiteSpace(shortcut.Icon))
+                                {
+                                    <img class="shortcut-icon"
+                                         src="@Url.Content($"~/images/{shortcut.Icon}")"
+                                         alt="" />
+                                }
+                                else
+                                {
+                                    <span class="shortcut-icon">
+                                        <i class="fa fa-link"></i>
+                                    </span>
+                                }
+
+                                <small>@shortcut.Name</small>
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Shortcuts"
+                               asp-action="Create"
+                               asp-route-displayOrder="@position"
+                               class="shortcut-tile add-shortcut"
+                               title="Add shortcut to position @position">
+
+                                <span class="shortcut-add-icon">+</span>
+                                <small>Add Shortcut</small>
+
+                            </a>
+                        }
                     }
+
                 </div>
             </div>
 

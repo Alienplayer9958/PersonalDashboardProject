@@ -4,56 +4,103 @@
     ViewData["Title"] = "Shortcuts";
 }
 
-<div class="container mt-4">
-    <h1>Shortcuts</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/shortcuts.css" asp-append-version="true" />
+}
 
-    <p>
-        <a asp-action="Create" class="btn btn-primary">
+<div class="shortcut-page-container">
+
+    <div class="shortcut-page-header">
+        <h1>Shortcuts</h1>
+    </div>
+
+    <div class="shortcut-page-toolbar">
+        <a asp-controller="Home"
+           asp-action="Dashboard"
+           class="shortcut-page-button">
+            Back to Dashboard
+        </a>
+
+        <a asp-action="Create" class="shortcut-page-button">
             Add Shortcut
         </a>
-    </p>
+    </div>
 
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>URL</th>
-                <th>Icon</th>
-                <th>Display Order</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    @if (Model.Any())
+    {
+        <div class="shortcut-table-wrapper">
+            <table class="shortcut-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>URL</th>
+                        <th>Icon</th>
+                        <th>Display Order</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-        <tbody>
-            @foreach (var shortcut in Model)
-            {
-                <tr>
-                    <td>@shortcut.Name</td>
-                    <td>
-                        <a href="@shortcut.URL"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            @shortcut.URL
-                        </a>
-                    </td>
-                    <td>@shortcut.Icon</td>
-                    <td>@shortcut.DisplayOrder</td>
-                    <td>
-                        <a asp-action="Details"
-                           asp-route-id="@shortcut.ShortcutID">
-                            Details
-                        </a> |
-                        <a asp-action="Edit"
-                           asp-route-id="@shortcut.ShortcutID">
-                            Edit
-                        </a> |
-                        <a asp-action="Delete"
-                           asp-route-id="@shortcut.ShortcutID">
-                            Delete
-                        </a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+                <tbody>
+                    @foreach (var shortcut in Model)
+                    {
+                        <tr>
+                            <td>@shortcut.Name</td>
+
+                            <td>
+                                <a href="@shortcut.URL"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    @shortcut.URL
+                                </a>
+                            </td>
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(shortcut.Icon))
+                                {
+                                    <img src="~/images/@shortcut.Icon"
+                                         alt="@shortcut.Name icon"
+                                         class="shortcut-table-icon" />
+                                }
+                                else
+                                {
+                                    <span>No icon</span>
+                                }
+                            </td>
+
+                            <td>@shortcut.DisplayOrder</td>
+
+                            <td>
+                                <div class="shortcut-table-actions">
+                                    <a asp-action="Details"
+                                       asp-route-id="@shortcut.ShortcutID"
+                                       class="shortcut-table-action">
+                                        Details
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@shortcut.ShortcutID"
+                                       class="shortcut-table-action">
+                                        Edit
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@shortcut.ShortcutID"
+                                       class="shortcut-table-action shortcut-table-delete">
+                                        Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="shortcut-empty-message">
+            No shortcuts have been added yet.
+        </div>
+    }
+
 </div>
