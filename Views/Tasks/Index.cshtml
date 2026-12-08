@@ -1,4 +1,5 @@
-﻿@model IEnumerable<PersonalDashboard.Models.TaskItem>
+﻿
+@model IEnumerable<PersonalDashboard.Models.TaskItem>
 
 @{
     ViewData["Title"] = "My Tasks";
@@ -21,15 +22,87 @@
         </a>
     </div>
 
-    <form asp-action="Index" method="get">
-        <div class="form-actions no-color">
-            <p>
-                Search Tasks: <input type="text" name="searchString" value="@ViewData["currentFilter"]" />
-                <input type="submit" value="Search" class="btn btn-light" /> |
-                <a asp-action="Index" style="color: white;">Back to Full List</a>
-            </p>
-        </div>
-    </form>
+    <div class="task-index-controls">
+
+        <form asp-action="Index" method="get">
+            <div class="form-actions no-color">
+                <p>
+                    Search Tasks:
+
+                    <input type="text"
+                           name="searchString"
+                           value="@ViewData["CurrentFilter"]" />
+
+                    <input type="hidden"
+                           name="sortOrder"
+                           value="@ViewData["CurrentSort"]" />
+
+                    <input type="submit"
+                           value="Search"
+                           class="btn btn-light" />
+
+                    |
+
+                    <a asp-action="Index" style="color: white;">
+                        Back to Full List
+                    </a>
+                </p>
+            </div>
+        </form>
+
+        <form asp-action="Index" method="get">
+
+            <input type="hidden"
+                   name="searchString"
+                   value="@ViewData["CurrentFilter"]" />
+
+            <div class="form-actions no-color">
+
+                <label for="sortOrder" style="color: white;">
+                    Sort Tasks:
+                </label>
+
+                <select name="sortOrder"
+                        id="sortOrder"
+                        class="form-select"
+                        onchange="this.form.submit()">
+
+                    <option value=""
+                            selected="@(ViewData["CurrentSort"]?.ToString() == "" || ViewData["CurrentSort"] == null)">
+                        Due Date (Earliest First)
+                    </option>
+
+                    <option value="due_desc"
+                            selected="@(ViewData["CurrentSort"]?.ToString() == "due_desc")">
+                        Due Date (Latest First)
+                    </option>
+
+                    <option value="name"
+                            selected="@(ViewData["CurrentSort"]?.ToString() == "name")">
+                        Task Name (A-Z)
+                    </option>
+
+                    <option value="name_desc"
+                            selected="@(ViewData["CurrentSort"]?.ToString() == "name_desc")">
+                        Task Name (Z-A)
+                    </option>
+
+                    <option value="incomplete"
+                            selected="@(ViewData["CurrentSort"]?.ToString() == "incomplete")">
+                        Incomplete Tasks First
+                    </option>
+
+                    <option value="completed"
+                            selected="@(ViewData["CurrentSort"]?.ToString() == "completed")">
+                        Completed Tasks First
+                    </option>
+
+                </select>
+
+            </div>
+        </form>
+
+    </div>
 
     @if (!Model.Any())
     {
@@ -52,22 +125,19 @@
 
         <div class="task-table-wrapper">
             <table class="task-table">
+
                 <thead>
                     <tr>
                         <th>Task</th>
                         <th>Description</th>
                         <th>Due Date</th>
-                        <th>
-                            <a asp-action="Index" asp-route-sortOrder="@ViewData["CompletedSortParm"]" style="color: white;">
-                            Status
-                            </a>
-                        </th>
+                        <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    @foreach (var task in Model.OrderBy(t => t.IsCompleted).ThenBy(t => t.DueDate))
+                    @foreach (var task in Model)
                     {
                         <tr class="@(task.IsCompleted ? "task-table-completed" : "")">
 
@@ -125,6 +195,7 @@
                         </tr>
                                 }
                 </tbody>
+
             </table>
         </div>
     }

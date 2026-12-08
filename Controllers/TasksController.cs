@@ -15,41 +15,52 @@ namespace PersonalDashboard.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index()
         // GET: Tasks
-        /*public async Task<IActionResult> Index()
-        {
-            return View(await _context.Tasks.ToListAsync());
-        }*/
-
-        public IActionResult Index(string sortOrder, string searchString)
+        public async Task<IActionResult> Index(string sortOrder, string searchString)
         {
             ViewData["CurrentSort"] = sortOrder;
-            ViewData["CompletedSortParm"] = sortOrder == "Completed" ? "completed_desc" : "Completed";
+            ViewData["CurrentFilter"] = searchString;
 
-            var tasks = from t in _context.Tasks
-                          select t;
+            var tasks = _context.Tasks.AsQueryable();
 
-            if (!String.IsNullOrEmpty(searchString))
+            if (!string.IsNullOrWhiteSpace(searchString))
             {
                 tasks = tasks.Where(t => t.Title.Contains(searchString));
             }
 
             switch (sortOrder)
             {
-                case "Completed":
-                    tasks = tasks.OrderBy(t => t.IsCompleted);
+                case "due_desc":
+                    tasks = tasks.OrderByDescending(t => t.DueDate);
                     break;
-                case "completed_desc":
-                    tasks = tasks.OrderByDescending(t => t.IsCompleted);
+
+                case "name":
+                    tasks = tasks.OrderBy(t => t.Title);
                     break;
+
+                case "name_desc":
+                    tasks = tasks.OrderByDescending(t => t.Title);
+                    break;
+
+                case "incomplete":
+                    tasks = tasks.OrderBy(t => t.IsCompleted)
+                                 .ThenBy(t => t.DueDate);
+                    break;
+
+                case "completed":
+                    tasks = tasks.OrderByDescending(t => t.IsCompleted)
+                                 .ThenBy(t => t.DueDate);
+                    break;
+
                 default:
-                    tasks = tasks.OrderBy(t => t.IsCompleted);
+                    tasks = tasks.OrderBy(t => t.DueDate);
                     break;
             }
-            return View(tasks);
+
+            return View(await tasks.ToListAsync());
         }
 
+        // GET: Tasks/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -71,11 +82,13 @@ namespace PersonalDashboard.Controllers
             return View(task);
         }
 
+        // GET: Tasks/Create
         public IActionResult Create()
         {
             return View();
         }
 
+        // POST: Tasks/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(TaskItem task)
@@ -91,6 +104,7 @@ namespace PersonalDashboard.Controllers
             return View(task);
         }
 
+        // GET: Tasks/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -108,6 +122,7 @@ namespace PersonalDashboard.Controllers
             return View(task);
         }
 
+        // POST: Tasks/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, TaskItem task)
@@ -119,8 +134,20 @@ namespace PersonalDashboard.Controllers
 
             if (ModelState.IsValid)
             {
-                _context.Update(task);
-                await _context.SaveChangesAsync();
+                try
+                {
+                    _context.Update(task);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!_context.Tasks.Any(e => e.TaskID == task.TaskID))
+                    {
+                        return NotFound();
+                    }
+
+                    throw;
+                }
 
                 return RedirectToAction(nameof(Index));
             }
@@ -128,6 +155,7 @@ namespace PersonalDashboard.Controllers
             return View(task);
         }
 
+        // POST: Tasks/ToggleComplete
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ToggleComplete(int id, int? month, int? year)
@@ -150,6 +178,7 @@ namespace PersonalDashboard.Controllers
             );
         }
 
+        // GET: Tasks/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -168,6 +197,7 @@ namespace PersonalDashboard.Controllers
             return View(task);
         }
 
+        // POST: Tasks/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
