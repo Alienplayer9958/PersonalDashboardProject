@@ -16,8 +16,38 @@ namespace PersonalDashboard.Controllers
         }
 
         public async Task<IActionResult> Index()
+        // GET: Tasks
+        /*public async Task<IActionResult> Index()
         {
             return View(await _context.Tasks.ToListAsync());
+        }*/
+
+        public IActionResult Index(string sortOrder, string searchString)
+        {
+            ViewData["CurrentSort"] = sortOrder;
+            ViewData["CompletedSortParm"] = sortOrder == "Completed" ? "completed_desc" : "Completed";
+
+            var tasks = from t in _context.Tasks
+                          select t;
+
+            if (!String.IsNullOrEmpty(searchString))
+            {
+                tasks = tasks.Where(t => t.Title.Contains(searchString));
+            }
+
+            switch (sortOrder)
+            {
+                case "Completed":
+                    tasks = tasks.OrderBy(t => t.IsCompleted);
+                    break;
+                case "completed_desc":
+                    tasks = tasks.OrderByDescending(t => t.IsCompleted);
+                    break;
+                default:
+                    tasks = tasks.OrderBy(t => t.IsCompleted);
+                    break;
+            }
+            return View(tasks);
         }
 
         public async Task<IActionResult> Details(int? id)
